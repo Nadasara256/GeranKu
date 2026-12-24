@@ -106,10 +106,14 @@ var W = {
   step:['Step','Langkah'],next:['Next','Seterusnya'],back:['Back','Kembali'],budget:['Budget by vote','Peruntukan mengikut vot'],y1:['Year 1','Tahun 1'],y2:['Year 2 onwards','Tahun 2 dan seterusnya'],addVote:['+ Add another vote','+ Tambah vot lain'],voteCode:['Vote code','Kod vot'],voteName:['Vote name','Nama vot'],sumIs:['Votes add up to','Jumlah semua vot'],
   progress:['Progress report months','Bulan laporan kemajuan'],approvalL:['Approval letter','Surat kelulusan'],proposalF:['Proposal','Kertas cadangan'],otherF:['Other document','Dokumen lain'],saveGrant:['Save grant','Simpan geran'],removeGrant:['Remove this empty grant','Buang geran kosong ini'],markClosed:['Move to History now','Pindah ke Sejarah sekarang'],
   settings:['Settings','Tetapan'],sound:['Button sounds','Bunyi butang'],refresh:['Refresh data','Muat semula data'],openSheet:['Open the Google Sheet','Buka Google Sheet'],guide:['Guide','Panduan'],lock:['Lock the app','Kunci aplikasi'],changeUrl:['Change Web App URL','Tukar URL Web App'],
+  supLink:['Supervisor link','Pautan penyelia'],copy:['Copy link','Salin pautan'],copied:['Link copied','Pautan disalin'],newLink:['Make a new link','Buat pautan baharu'],newLinkSure:['Tap again: the old link will stop working','Tekan sekali lagi: pautan lama tidak akan berfungsi'],usePin:['Sign in with PIN','Masuk dengan PIN'],
+  linkNote:['Anyone with this link can view and download, but not change anything. Send it only to your supervisor.','Sesiapa yang ada pautan ini boleh lihat dan muat turun, tetapi tidak boleh mengubah. Hantar kepada penyelia sahaja.'],
+  linkNeedUrl:['First put your Web App URL in index.html (the API_URL line), so the link works on another phone.','Letakkan URL Web App dalam index.html (baris API_URL) dahulu, supaya pautan berfungsi pada telefon lain.'],
+  e_bad_key:['This link no longer works. Ask for a new one.','Pautan ini tidak lagi berfungsi. Minta pautan baharu.'],
   offline:['No connection. Showing the last data on this phone.','Tiada sambungan. Memaparkan data terakhir dalam telefon.'],
-  guideText:['Grants: your active grants, history and reminders.\nLedger: balance of each vote and every expense. Download it as Excel.\nQuotes: add supplier quotations, compare price per g or mL, then create the finalised list.\nOrders: follow PO, DO and invoice, then record the order in the ledger.\nVirement: plan a transfer between votes. A plan changes nothing until it is approved.\nDocuments and the final report checklist are on each grant card.\nThe viewer PIN can look and download but cannot change anything.',
-    'Geran: geran aktif, sejarah dan peringatan.\nLejar: baki setiap vot dan semua belanja. Boleh muat turun sebagai Excel.\nSebut harga: masukkan sebut harga pembekal, banding harga se-g atau se-mL, kemudian buat senarai muktamad.\nPesanan: pantau PO, DO dan invois, kemudian rekod dalam lejar.\nPindah vot: rancang pindahan antara vot. Rancangan tidak mengubah apa-apa sehingga diluluskan.\nDokumen dan senarai semak laporan akhir ada pada kad setiap geran.\nPIN paparan boleh lihat dan muat turun sahaja.'],
-  e_bad_pin:['Wrong PIN','PIN salah'],e_locked:['Too many tries. Wait 15 minutes.','Terlalu banyak cubaan. Tunggu 15 minit.'],e_not_configured:['The script is not set up yet: run setup and add both PINs (6+ characters).','Skrip belum disediakan: jalankan setup dan tambah dua PIN (6 aksara atau lebih).'],e_auth:['Please enter your PIN again','Sila masukkan PIN semula'],e_expired:['Please enter your PIN again','Sila masukkan PIN semula'],e_view_only:['This PIN can only view','PIN ini untuk lihat sahaja'],e_conflict:['This record has changed. Refresh and try again.','Rekod telah berubah. Muat semula dan cuba lagi.'],e_in_use:['It is used in other records, so it cannot be removed or renamed.','Ia digunakan dalam rekod lain, jadi tidak boleh dibuang atau ditukar.'],e_need_fields:['Please fill in the required fields','Sila isi ruangan wajib'],e_need_name:['Please enter a name','Sila masukkan nama'],e_need_votes:['Check the votes: each needs its own code','Semak vot: setiap satu perlu kod sendiri'],e_total_mismatch:['The votes do not add up to the total amount','Jumlah vot tidak sama dengan jumlah peruntukan'],e_bad_amount:['Check the amount','Semak amaun'],e_bad_number:['Check the numbers','Semak nombor'],e_bad_date:['Check the date','Semak tarikh'],e_bad_link:['The link must start with https://','Pautan mesti bermula dengan https://'],e_too_big:['The file is over 30 MB. Add it as a Drive link instead.','Fail melebihi 30 MB. Tambah sebagai pautan Drive.'],e_not_balanced:['The virement is not balanced','Pindah vot tidak seimbang'],e_below_spent:['A vote would fall below what is already spent','Ada vot akan jadi kurang daripada belanja'],e_duplicate:['That vote code already exists','Kod vot itu sudah ada'],e_already:['Already in the ledger','Sudah ada dalam lejar'],e_no_vote:['Choose a vote','Pilih vot'],e_server:['Something went wrong','Berlaku ralat'],e_network:['No connection','Tiada sambungan']
+  guideText:['Grants: your active grants, history and reminders.\nLedger: balance of each vote and every expense. Download it as Excel.\nQuotes: add supplier quotations, compare price per g or mL, then create the finalised list.\nOrders: follow PO, DO and invoice, then record the order in the ledger.\nVirement: plan a transfer between votes. A plan changes nothing until it is approved.\nDocuments and the final report checklist are on each grant card.\nYour supervisor opens a private link (copy it in Settings): view and download only.',
+    'Geran: geran aktif, sejarah dan peringatan.\nLejar: baki setiap vot dan semua belanja. Boleh muat turun sebagai Excel.\nSebut harga: masukkan sebut harga pembekal, banding harga se-g atau se-mL, kemudian buat senarai muktamad.\nPesanan: pantau PO, DO dan invois, kemudian rekod dalam lejar.\nPindah vot: rancang pindahan antara vot. Rancangan tidak mengubah apa-apa sehingga diluluskan.\nDokumen dan senarai semak laporan akhir ada pada kad setiap geran.\nPenyelia membuka pautan peribadi (salin dalam Tetapan): lihat dan muat turun sahaja.'],
+  e_bad_pin:['Wrong PIN','PIN salah'],e_locked:['Too many tries. Wait 15 minutes.','Terlalu banyak cubaan. Tunggu 15 minit.'],e_not_configured:['The script is not set up yet: run setup and add ADMIN_PIN (6+ characters).','Skrip belum disediakan: jalankan setup dan tambah ADMIN_PIN (6 aksara atau lebih).'],e_auth:['Please enter your PIN again','Sila masukkan PIN semula'],e_expired:['Please enter your PIN again','Sila masukkan PIN semula'],e_view_only:['This PIN can only view','PIN ini untuk lihat sahaja'],e_conflict:['This record has changed. Refresh and try again.','Rekod telah berubah. Muat semula dan cuba lagi.'],e_in_use:['It is used in other records, so it cannot be removed or renamed.','Ia digunakan dalam rekod lain, jadi tidak boleh dibuang atau ditukar.'],e_need_fields:['Please fill in the required fields','Sila isi ruangan wajib'],e_need_name:['Please enter a name','Sila masukkan nama'],e_need_votes:['Check the votes: each needs its own code','Semak vot: setiap satu perlu kod sendiri'],e_total_mismatch:['The votes do not add up to the total amount','Jumlah vot tidak sama dengan jumlah peruntukan'],e_bad_amount:['Check the amount','Semak amaun'],e_bad_number:['Check the numbers','Semak nombor'],e_bad_date:['Check the date','Semak tarikh'],e_bad_link:['The link must start with https://','Pautan mesti bermula dengan https://'],e_too_big:['The file is over 30 MB. Add it as a Drive link instead.','Fail melebihi 30 MB. Tambah sebagai pautan Drive.'],e_not_balanced:['The virement is not balanced','Pindah vot tidak seimbang'],e_below_spent:['A vote would fall below what is already spent','Ada vot akan jadi kurang daripada belanja'],e_duplicate:['That vote code already exists','Kod vot itu sudah ada'],e_already:['Already in the ledger','Sudah ada dalam lejar'],e_no_vote:['Choose a vote','Pilih vot'],e_server:['Something went wrong','Berlaku ralat'],e_network:['No connection','Tiada sambungan']
 };
 var CHECK_MS = {'Final report form':['Borang Laporan Akhir','Borang rasmi'],'Research profile':['Profil penyelidikan','5 muka surat'],'Outputs with proof':['Hasil beserta bahan bukti','Bakat, penerbitan, harta intelek dan lain-lain'],'Results infographic':['Infografik hasil penyelidikan',''],'Impact video, 3 to 5 minutes':['Video impak, 3 hingga 5 minit','Digalakkan'],'Submit in MyGRANTS':['Hantar dalam MyGRANTS','Salinan lembut'],'Submit hardcopy':['Hantar salinan keras','Kepada pusat pengurusan penyelidikan'],'Return equipment':['Pulangkan peralatan','Ke fakulti atau PTJ']};
 var VOTES = [['11000','Salary and wages'],['21000','Travel and transportation'],['24000','Rental'],['27000','Research materials and supplies'],['28000','Maintenance and minor repair'],['29000','Professional services'],['35000','Accessories and equipment']];
@@ -203,7 +207,7 @@ function act(body,quiet){
 }
 function fail(res){
   beep('bad');
-  if(res.err==='auth'||res.err==='expired'){lock();}
+  if(res.err==='auth'||res.err==='expired'){signOut();if(keyLogin())return;}
   toast(W['e_'+res.err]?t('e_'+res.err):t('e_server')+(res.msg?': '+res.msg:''));
 }
 function setData(d){S.data=d;put('data',d);S.offline=false;render()}
@@ -218,7 +222,43 @@ function load(){
     else fail(res);
   });
 }
-function lock(){S.auth=null;S.data=null;put('auth',null);put('data',null);closeSheet();S.page='home';render()}
+function signOut(){S.auth=null;S.data=null;put('auth',null);put('data',null);closeSheet();S.page='home';render()}
+function forgetLink(){put('vkey',null);if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+function lock(){forgetLink();signOut()}
+
+/* ---------- supervisor link: #view=KEY signs in as view only ---------- */
+function readLink(){
+  var m=/^#view=([A-Za-z0-9]{32,})$/.exec(location.hash);
+  if(!m||admin())return;
+  if(m[1]!==get('vkey')){S.auth=null;S.data=null;put('auth',null);put('data',null);put('vkey',m[1])}
+}
+function keyLogin(){
+  var k=get('vkey');if(!k||!url())return false;
+  busy(true);
+  call({a:'login',key:k}).then(function(res){
+    busy(false);
+    if(res.ok){S.auth={token:res.token,role:res.role};put('auth',S.auth);render();load();return}
+    if(res.err==='bad_key')forgetLink();
+    fail(res);
+  });
+  return true;
+}
+function supervisorLink(reset){
+  if(!API_URL){add(sheet(t('supLink')),el('div',{'class':'note',style:'margin-top:12px'},t('linkNeedUrl')));return}
+  busy(true);
+  call({a:'viewLink',token:S.auth.token,reset:!!reset}).then(function(res){
+    busy(false);
+    if(!res.ok)return fail(res);
+    var link=location.origin+location.pathname+'#view='+res.key,armed=false;
+    var box=el('textarea',{readonly:'readonly','aria-label':t('supLink'),value:link});
+    var again=btn(t('newLink'),function(){if(!armed){armed=true;again.textContent=t('newLinkSure');return}supervisorLink(true)},'del');
+    add(sheet(t('supLink')),el('div',{'class':'stack',style:'margin-top:12px'},el('div',{'class':'note',style:'margin:0'},t('linkNote')),box,
+      btn(t('copy'),function(){
+        var done=function(){toast(t('copied'))},manual=function(){box.select();if(document.execCommand('copy'))done()};
+        navigator.clipboard?navigator.clipboard.writeText(link).then(done,manual):manual();
+      }),again));
+  });
+}
 
 /* ---------- bottom sheet and forms ---------- */
 function closeSheet(){document.getElementById('layer').textContent=''}
@@ -790,8 +830,9 @@ function settings(){
     el('div',{'class':'card',style:'margin:0'},el('label',{'class':'ck'},sc,t('sound'))),
     btn(t('refresh'),function(){closeSheet();load()},'soft'),
     admin()&&S.data.sheetUrl?btn(t('openSheet'),function(){window.open(S.data.sheetUrl,'_blank','noopener')},'soft'):null,
+    admin()?btn(t('supLink'),function(){supervisorLink()},'soft'):null,
     btn(t('guide'),function(){add(sheet(t('guide')),el('div',{'class':'card',style:'margin-top:12px;white-space:pre-line'},t('guideText')))},'soft'),
-    btn(t('lock'),lock,'soft'),
+    btn(admin()?t('lock'):t('usePin'),lock,'soft'),
     el('div',{'class':'cr'},CREDIT)));
 }
 
@@ -809,7 +850,7 @@ function scrLock(){
     call({a:'login',pin:pin.value}).then(function(res){
       busy(false);
       if(!res.ok)return fail(res);
-      beep('ok');S.auth={token:res.token,role:res.role};put('auth',S.auth);render();load();
+      beep('ok');forgetLink();S.auth={token:res.token,role:res.role};put('auth',S.auth);render();load();
     });
   }
   return [header('GeranKu',''),el('div',{'class':'card'},el('label',null,t('pin')),pin,el('div',{style:'height:10px'}),btn(t('unlock'),enter)),
@@ -835,8 +876,10 @@ function render(){
   }))));
   window.scrollTo(0,y);
 }
+window.addEventListener('hashchange',function(){location.reload()});
+readLink();
 render();
-load();
+if(S.auth)load();else keyLogin();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
