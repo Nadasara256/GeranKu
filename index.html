@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GeranKu">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<title>GeranKu</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f4f6fb;color:#14213d;font:14px/1.45 'Plus Jakarta Sans',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding:0 16px calc(84px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:8px;padding:calc(16px + env(safe-area-inset-top)) 0 10px}
+header .h{flex:1;min-width:0}
+h1{margin:0;font-size:22px;font-weight:800}
+h2{margin:18px 0 8px;font-size:15px;font-weight:800}
+.sub{font-size:12px;color:#475569}
+.rb{min-height:44px;padding:0 14px;border:1px solid #cbd5e1;border-radius:22px;background:#fff;font-weight:600;font-size:13px;white-space:nowrap}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px}
+.card.tap{cursor:pointer}
+.row{display:flex;gap:8px;align-items:center}
+.sp{justify-content:space-between;align-items:flex-start}
+.grow{flex:1;min-width:0}
+.sm{font-size:12px;color:#475569}
+.b{font-weight:600}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;font-size:11px;font-weight:600;border-radius:8px;padding:2px 8px;background:#e2e8f0;color:#334155;white-space:nowrap}
+.chip.g{background:#dcfce7;color:#14532d}.chip.y{background:#fef3c7;color:#78350f}.chip.r{background:#fee2e2;color:#7f1d1d}.chip.bl{background:#dbeafe;color:#1e3a8a}
+.note{background:#fef3c7;color:#78350f;border-radius:14px;padding:12px 14px;font-size:13px;margin-bottom:10px}
+.note.r{background:#fee2e2;color:#7f1d1d}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border:0;border-radius:14px;background:#1d4ed8;color:#fff;font-weight:800;padding:0 14px;text-align:center}
+.btn.soft{background:#eef2ff;color:#1e3a8a;font-weight:600;font-size:13px}
+.btn.del{background:#fee2e2;color:#7f1d1d}
+.btn.mini{width:auto;min-height:36px;border-radius:10px;font-size:12px;padding:0 12px}
+.btn:disabled{opacity:.55}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.btns>.btn{flex:1;min-width:90px}
+.btns>.btn.mini{flex:0 0 auto}
+.stack{display:flex;flex-direction:column;gap:8px}
+.bar{height:6px;border-radius:4px;background:#e2e8f0;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:#1d4ed8}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;min-height:40px;border:1px solid #cbd5e1;border-radius:20px;background:#fff;font-weight:600;font-size:13px}
+.tabs button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+label{display:block;font-size:12px;font-weight:600;color:#475569;margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;padding:8px 12px}
+textarea{min-height:64px}
+label.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-size:14px;color:#14213d;font-weight:400}
+label.ck input{width:20px;min-height:20px;height:20px;flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e8f0;z-index:5}
+nav>div{display:flex;max-width:560px;margin:0 auto;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;min-height:44px;border:0;background:none;border-radius:12px;color:#475569;font-weight:600;font-size:12px;padding:0}
+nav button.on{background:#dbeafe;color:#1e3a8a}
+.ovl{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#f4f6fb;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0;font-size:17px}
+.toast{position:fixed;left:16px;right:16px;bottom:92px;max-width:528px;margin:0 auto;background:#14213d;color:#fff;border-radius:12px;padding:12px 14px;z-index:20;font-size:13px;text-align:center}
+.cr{font-size:11px;color:#475569;text-align:center;margin:18px 0 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:right;padding:6px 3px;border-bottom:1px solid #e2e8f0}
+th:first-child,td:first-child{text-align:left}
+td input{min-height:40px;padding:4px 6px;text-align:right;width:92px}
+.busy{position:fixed;inset:0;z-index:30;background:rgba(244,246,251,.6);display:flex;align-items:center;justify-content:center;font-weight:800}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<script>
+/* Paste your Apps Script Web App URL between the quotes. No grant data belongs in this file. */
+var API_URL = 'https://script.google.com/macros/s/AKfycbz5EtLgMFxRfQQu-fhApq9aomfRmhg4iJT_orPXnRa5cN7n3YX2kvCK-3JwoR8rcPwr/exec';
+
+var CREDIT = '© 2026 Tengku Sarah. All rights reserved.';
+
+/* ---------- words: [English, Bahasa Melayu] ---------- */
+var W = {
+  grants:['Grants','Geran'],myGrants:['My grants','Geran saya'],ledger:['Ledger','Lejar'],quotes:['Quotes','Sebut harga'],quoteTitle:['Quotations','Sebut harga'],orders:['Orders','Pesanan'],virement:['Virement','Pindah vot'],documents:['Documents','Dokumen'],
+  addGrant:['+ Add new grant','+ Tambah geran'],noActive:['No active grant yet','Belum ada geran aktif'],history:['History','Sejarah'],active:['Active','Aktif'],closed:['Closed','Ditutup'],ends:['Ends','Tamat'],
+  balance:['Balance','Baki'],of:['of','daripada'],allocated:['Allocated','Peruntukan'],spent:['Spent','Belanja'],vote:['Vote','Vot'],total:['Total','Jumlah'],
+  checklist:['Final report checklist','Senarai semak laporan akhir'],edit:['Edit','Ubah'],save:['Save','Simpan'],cancel:['Cancel','Batal'],del:['Delete','Padam'],close:['Close','Tutup'],add:['Add','Tambah'],
+  sure:['Tap again to delete','Tekan sekali lagi untuk padam'],saved:['Saved','Disimpan'],loading:['Please wait…','Sila tunggu…'],
+  pin:['Enter your PIN','Masukkan PIN'],unlock:['Unlock','Buka'],urlAsk:['Paste the Web App URL from Apps Script','Tampal URL Web App daripada Apps Script'],
+  viewOnly:['View only','Lihat sahaja'],finalDue:['Final report due','Laporan akhir perlu dihantar'],overdue:['overdue by','lewat'],days:['days','hari'],inDays:['in','dalam'],openItems:['items open','perkara belum selesai'],allDone:['All items done','Semua perkara selesai'],
+  progressDue:['Progress report due early','Laporan kemajuan perlu dihantar awal'],endsIn:['Grant ends in','Geran tamat dalam'],reminders:['Reminders','Peringatan'],
+  addExp:['+ Add expense','+ Tambah belanja'],expense:['Expense','Belanja'],expenses:['Expenses','Perbelanjaan'],date:['Date','Tarikh'],year:['Grant year','Tahun geran'],details:['Details','Butiran'],amount:['Amount (RM)','Amaun (RM)'],excel:['Download Excel','Muat turun Excel'],
+  overVote:['This is more than the vote balance. Tap Save again to record it anyway.','Amaun melebihi baki vot. Tekan Simpan sekali lagi untuk tetap rekod.'],
+  noEntries:['Nothing recorded yet','Belum ada rekod'],all:['All votes','Semua vot'],
+  compare:['Compare','Banding'],suppliers:['Suppliers','Pembekal'],chemicals:['Chemicals','Bahan kimia'],newQuote:['+ Add quotation','+ Tambah sebut harga'],request:['Quotation request (e.g. 4th order)','Permintaan sebut harga (cth. pesanan ke-4)'],chemical:['Chemical','Bahan kimia'],supplier:['Supplier','Pembekal'],brand:['Brand','Jenama'],size:['Pack size','Saiz pek'],unit:['Unit','Unit'],price:['Pack price (RM)','Harga sepek (RM)'],lead:['Delivery time','Tempoh penghantaran'],qty:['Quantity (packs)','Kuantiti (pek)'],lowest:['Lowest','Termurah'],choose:['Choose','Pilih'],chosen:['Chosen ✓','Dipilih ✓'],needDensity:['mL and g are compared separately. Add the density under Chemicals to compare them.','mL dan g dibandingkan berasingan. Tambah ketumpatan di bawah Bahan kimia untuk membandingkannya.'],
+  finalList:['Create finalised list','Buat senarai muktamad'],finalTitle:['Finalised list','Senarai muktamad'],nothingChosen:['Tap "Choose" on a quotation first.','Tekan "Pilih" pada sebut harga dahulu.'],notChosen:['Not chosen yet','Belum dipilih'],
+  newOne:['+ New…','+ Baharu…'],newName:['New name','Nama baharu'],name:['Name','Nama'],contact:['Contact person','Pegawai dihubungi'],phone:['Phone','Telefon'],email:['Email','E-mel'],note:['Note','Catatan'],cas:['CAS number','Nombor CAS'],density:['Density (g/mL)','Ketumpatan (g/mL)'],
+  addSup:['+ Add supplier','+ Tambah pembekal'],addChem:['+ Add chemical','+ Tambah bahan kimia'],addOrder:['+ Add order','+ Tambah pesanan'],po:['PO number','Nombor PO'],items:['Items','Barang'],hasPO:['PO received','PO diterima'],hasDO:['Delivery order (DO) received','Nota hantaran (DO) diterima'],hasInv:['Invoice received','Invois diterima'],cancelled:['Order cancelled','Pesanan dibatalkan'],waiting:['Waiting delivery','Menunggu hantaran'],delivered:['Delivered','Telah dihantar'],toLedger:['Record in ledger','Rekod dalam lejar'],inLedger:['In ledger','Dalam lejar'],attach:['Attach file','Lampir fail'],isCancelled:['Cancelled','Dibatalkan'],
+  planner:['Plan a virement','Rancang pindah vot'],change:['Change (+/−)','Ubah (+/−)'],newAlloc:['New','Baharu'],label:['Name of this virement','Nama pindah vot'],savePlan:['Save as plan','Simpan sebagai rancangan'],saveApproved:['Record as approved','Rekod sebagai diluluskan'],planned:['Plan','Rancangan'],approved:['Approved','Diluluskan'],markApproved:['Mark approved','Tanda diluluskan'],mustZero:['Money in and money out must be equal. Difference:','Wang masuk dan keluar mesti sama. Beza:'],balanced:['Balanced ✓','Seimbang ✓'],belowSpent:['A vote would fall below what is already spent.','Ada vot akan jadi kurang daripada yang telah dibelanjakan.'],past:['Virement records','Rekod pindah vot'],
+  upload:['+ Upload document','+ Muat naik dokumen'],addLink:['+ Add Drive link','+ Tambah pautan Drive'],file:['File (up to 30 MB)','Fail (had 30 MB)'],category:['Group','Kumpulan'],link:['Link (https://…)','Pautan (https://…)'],download:['Download','Muat turun'],open:['Open','Buka'],noDocs:['No documents yet','Belum ada dokumen'],
+  cLetters:['Letters and approval','Surat dan kelulusan'],cProposal:['Proposal','Kertas cadangan'],cOrders:['Orders','Pesanan'],cReports:['Reports and ledger','Laporan dan lejar'],cFinal:['Final report','Laporan akhir'],cOther:['Other','Lain-lain'],
+  addItem:['+ Add item','+ Tambah perkara'],item:['Item','Perkara'],done:['done','selesai'],
+  title:['Research title','Tajuk penyelidikan'],scheme:['Scheme (e.g. FRGS 2027)','Skim (cth. FRGS 2027)'],code:['Project code','Kod projek'],pi:['Principal investigator','Ketua penyelidik'],start:['Start date','Tarikh mula'],end:['End date','Tarikh tamat'],totalAmt:['Total amount (RM)','Jumlah peruntukan (RM)'],
+  step:['Step','Langkah'],next:['Next','Seterusnya'],back:['Back','Kembali'],budget:['Budget by vote','Peruntukan mengikut vot'],y1:['Year 1','Tahun 1'],y2:['Year 2 onwards','Tahun 2 dan seterusnya'],addVote:['+ Add another vote','+ Tambah vot lain'],voteCode:['Vote code','Kod vot'],voteName:['Vote name','Nama vot'],sumIs:['Votes add up to','Jumlah semua vot'],
+  progress:['Progress report months','Bulan laporan kemajuan'],approvalL:['Approval letter','Surat kelulusan'],proposalF:['Proposal','Kertas cadangan'],otherF:['Other document','Dokumen lain'],saveGrant:['Save grant','Simpan geran'],removeGrant:['Remove this empty grant','Buang geran kosong ini'],markClosed:['Move to History now','Pindah ke Sejarah sekarang'],
+  settings:['Settings','Tetapan'],sound:['Button sounds','Bunyi butang'],refresh:['Refresh data','Muat semula data'],openSheet:['Open the Google Sheet','Buka Google Sheet'],guide:['Guide','Panduan'],lock:['Lock the app','Kunci aplikasi'],changeUrl:['Change Web App URL','Tukar URL Web App'],
+  offline:['No connection. Showing the last data on this phone.','Tiada sambungan. Memaparkan data terakhir dalam telefon.'],
+  guideText:['Grants: your active grants, history and reminders.\nLedger: balance of each vote and every expense. Download it as Excel.\nQuotes: add supplier quotations, compare price per g or mL, then create the finalised list.\nOrders: follow PO, DO and invoice, then record the order in the ledger.\nVirement: plan a transfer between votes. A plan changes nothing until it is approved.\nDocuments and the final report checklist are on each grant card.\nThe viewer PIN can look and download but cannot change anything.',
+    'Geran: geran aktif, sejarah dan peringatan.\nLejar: baki setiap vot dan semua belanja. Boleh muat turun sebagai Excel.\nSebut harga: masukkan sebut harga pembekal, banding harga se-g atau se-mL, kemudian buat senarai muktamad.\nPesanan: pantau PO, DO dan invois, kemudian rekod dalam lejar.\nPindah vot: rancang pindahan antara vot. Rancangan tidak mengubah apa-apa sehingga diluluskan.\nDokumen dan senarai semak laporan akhir ada pada kad setiap geran.\nPIN paparan boleh lihat dan muat turun sahaja.'],
+  e_bad_pin:['Wrong PIN','PIN salah'],e_locked:['Too many tries. Wait 15 minutes.','Terlalu banyak cubaan. Tunggu 15 minit.'],e_not_configured:['The script is not set up yet: run setup and add both PINs (6+ characters).','Skrip belum disediakan: jalankan setup dan tambah dua PIN (6 aksara atau lebih).'],e_auth:['Please enter your PIN again','Sila masukkan PIN semula'],e_expired:['Please enter your PIN again','Sila masukkan PIN semula'],e_view_only:['This PIN can only view','PIN ini untuk lihat sahaja'],e_conflict:['This record has changed. Refresh and try again.','Rekod telah berubah. Muat semula dan cuba lagi.'],e_in_use:['It is used in other records, so it cannot be removed or renamed.','Ia digunakan dalam rekod lain, jadi tidak boleh dibuang atau ditukar.'],e_need_fields:['Please fill in the required fields','Sila isi ruangan wajib'],e_need_name:['Please enter a name','Sila masukkan nama'],e_need_votes:['Check the votes: each needs its own code','Semak vot: setiap satu perlu kod sendiri'],e_total_mismatch:['The votes do not add up to the total amount','Jumlah vot tidak sama dengan jumlah peruntukan'],e_bad_amount:['Check the amount','Semak amaun'],e_bad_number:['Check the numbers','Semak nombor'],e_bad_date:['Check the date','Semak tarikh'],e_bad_link:['The link must start with https://','Pautan mesti bermula dengan https://'],e_too_big:['The file is over 30 MB. Add it as a Drive link instead.','Fail melebihi 30 MB. Tambah sebagai pautan Drive.'],e_not_balanced:['The virement is not balanced','Pindah vot tidak seimbang'],e_below_spent:['A vote would fall below what is already spent','Ada vot akan jadi kurang daripada belanja'],e_duplicate:['That vote code already exists','Kod vot itu sudah ada'],e_already:['Already in the ledger','Sudah ada dalam lejar'],e_no_vote:['Choose a vote','Pilih vot'],e_server:['Something went wrong','Berlaku ralat'],e_network:['No connection','Tiada sambungan']
+};
+var CHECK_MS = {'Final report form':['Borang Laporan Akhir','Borang rasmi'],'Research profile':['Profil penyelidikan','5 muka surat'],'Outputs with proof':['Hasil beserta bahan bukti','Bakat, penerbitan, harta intelek dan lain-lain'],'Results infographic':['Infografik hasil penyelidikan',''],'Impact video, 3 to 5 minutes':['Video impak, 3 hingga 5 minit','Digalakkan'],'Submit in MyGRANTS':['Hantar dalam MyGRANTS','Salinan lembut'],'Submit hardcopy':['Hantar salinan keras','Kepada pusat pengurusan penyelidikan'],'Return equipment':['Pulangkan peralatan','Ke fakulti atau PTJ']};
+var VOTES = [['11000','Salary and wages'],['21000','Travel and transportation'],['24000','Rental'],['27000','Research materials and supplies'],['28000','Maintenance and minor repair'],['29000','Professional services'],['35000','Accessories and equipment']];
+var CATS = ['cLetters','cProposal','cOrders','cReports','cFinal','cOther'];
+
+/* ---------- state ---------- */
+function get(k){try{return JSON.parse(localStorage.getItem('gk_'+k))}catch(e){return null}}
+function put(k,v){try{v===null?localStorage.removeItem('gk_'+k):localStorage.setItem('gk_'+k,JSON.stringify(v))}catch(e){}}
+var S={lang:get('lang')||0,sound:get('sound')!==false,auth:get('auth'),data:get('data'),page:'home',gid:null,qtab:'compare',req:null,vf:'',offline:false,wizard:null};
+function t(k){return W[k]?W[k][S.lang]:k}
+function url(){return API_URL||get('url')||''}
+function admin(){return S.auth&&S.auth.role==='admin'}
+
+/* ---------- small helpers ---------- */
+function el(tag,attrs){
+  var e=document.createElement(tag);attrs=attrs||{};
+  Object.keys(attrs).forEach(function(k){
+    var v=attrs[k];if(v===null||v===undefined||v===false)return;
+    if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+    else if(k==='value')e.value=v;else if(k==='checked'||k==='disabled'||k==='selected')e[k]=!!v;else e.setAttribute(k,v);
+  });
+  for(var i=2;i<arguments.length;i++)add(e,arguments[i]);
+  return e;
+}
+function add(e,c){
+  if(c===null||c===undefined||c===false||c==='')return;
+  if(Array.isArray(c))c.forEach(function(x){add(e,x)});
+  else e.appendChild(typeof c==='object'?c:document.createTextNode(String(c)));
+}
+function btn(label,fn,cls){return el('button',{type:'button','class':'btn '+(cls||''),onclick:function(ev){ev.stopPropagation();beep();fn(ev)}},label)}
+function chip(text,c){return el('span',{'class':'chip '+(c||'')},text)}
+function money(n){n=Math.round((n||0)*100)/100;return (n<0?'−':'')+'RM'+Math.abs(n).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function r2(n){return Math.round(n*100)/100}
+var MONTHS=[['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']];
+function fd(iso){if(!iso)return '';var p=iso.split('-');return Number(p[2])+' '+MONTHS[S.lang][p[1]-1]+' '+p[0]}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function addMonths(iso,n){var p=iso.split('-').map(Number),m=p[1]-1+n,last=new Date(Date.UTC(p[0],m+1,0)).getUTCDate();return new Date(Date.UTC(p[0],m,Math.min(p[2],last))).toISOString().slice(0,10)}
+function daysTo(iso){return Math.round((Date.parse(iso)-Date.parse(today()))/86400000)}
+function byId(table,id){return (S.data[table]||[]).filter(function(x){return x.id===id})[0]}
+function of(table,gid){return (S.data[table]||[]).filter(function(x){return x.grantId===gid})}
+function nameOf(table,id){var x=byId(table,id);return x?x.name:'—'}
+function sum(a,f){return r2(a.reduce(function(s,x){return s+f(x)},0))}
+function isClosed(g){return g.closed||g.end<today()}
+function grants(){return S.data.Grants.slice().sort(function(a,b){return (isClosed(a)-isClosed(b))||(a.end<b.end?1:-1)})}
+function curGrant(){var g=S.gid&&byId('Grants',S.gid);if(!g){g=grants()[0];S.gid=g?g.id:null}return g}
+function voteRows(gid){
+  return of('Votes',gid).sort(function(a,b){return a.code<b.code?-1:1}).map(function(v){
+    var vir=sum(of('Virements',gid).filter(function(m){return m.code===v.code&&m.status==='approved'}),function(m){return m.amount});
+    var spent=sum(of('Entries',gid).filter(function(e){return e.code===v.code}),function(e){return e.amount});
+    var alloc=r2(v.y1+v.y2+vir);
+    return {id:v.id,code:v.code,name:v.name,y1:v.y1,y2:v.y2,vir:vir,alloc:alloc,spent:spent,bal:r2(alloc-spent)};
+  });
+}
+function totals(gid){var v=voteRows(gid);return {alloc:sum(v,function(x){return x.alloc}),spent:sum(v,function(x){return x.spent}),bal:sum(v,function(x){return x.bal})}}
+
+/* ---------- sounds ---------- */
+var AC=null;
+function beep(kind){
+  if(!S.sound)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    var notes=kind==='ok'?[660,880]:kind==='bad'?[220,180]:[520];
+    notes.forEach(function(f,i){
+      var o=AC.createOscillator(),g=AC.createGain(),at=AC.currentTime+i*.09;
+      o.frequency.value=f;g.gain.setValueAtTime(.07,at);g.gain.exponentialRampToValueAtTime(.001,at+.09);
+      o.connect(g);g.connect(AC.destination);o.start(at);o.stop(at+.1);
+    });
+  }catch(e){}
+}
+function toast(msg){var o=document.querySelector('.toast');if(o)o.remove();var n=el('div',{'class':'toast',role:'status'},msg);document.body.appendChild(n);setTimeout(function(){n.remove()},3500)}
+
+/* ---------- server ---------- */
+var busyEl=null,busyN=0;
+function busy(on){
+  busyN+=on?1:-1;
+  if(busyN>0&&!busyEl){busyEl=el('div',{'class':'busy'},t('loading'));document.body.appendChild(busyEl)}
+  if(busyN<=0&&busyEl){busyEl.remove();busyEl=null;busyN=0}
+}
+function call(body){
+  return fetch(url(),{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json()},function(){return {ok:false,err:'network'}})
+    .catch(function(){return {ok:false,err:'server'}});
+}
+/* every write goes through here; resolves true when saved */
+function act(body,quiet){
+  body.token=S.auth&&S.auth.token;busy(true);
+  return call(body).then(function(res){
+    busy(false);
+    if(res.ok){setData(res.data);if(!quiet){beep('ok');toast(t('saved'))}return true}
+    fail(res);return false;
+  });
+}
+function fail(res){
+  beep('bad');
+  if(res.err==='auth'||res.err==='expired'){lock();}
+  toast(W['e_'+res.err]?t('e_'+res.err):t('e_server')+(res.msg?': '+res.msg:''));
+}
+function setData(d){S.data=d;put('data',d);S.offline=false;render()}
+function load(){
+  if(!S.auth||!url())return;
+  if(!S.data)busy(true);
+  var first=!S.data;
+  call({a:'data',token:S.auth.token}).then(function(res){
+    if(first)busy(false);
+    if(res.ok)setData(res.data);
+    else if(res.err==='network'&&S.data){S.offline=true;render()}
+    else fail(res);
+  });
+}
+function lock(){S.auth=null;S.data=null;put('auth',null);put('data',null);closeSheet();S.page='home';render()}
+
+/* ---------- bottom sheet and forms ---------- */
+function closeSheet(){document.getElementById('layer').textContent=''}
+function sheet(title){
+  closeSheet();
+  var body=el('div');
+  var box=el('div',{'class':'sheet',role:'dialog','aria-label':title},el('div',{'class':'row sp'},el('h3',null,title),btn(t('close'),closeSheet,'soft mini')),body);
+  var ovl=el('div',{'class':'ovl',onclick:function(e){if(e.target===ovl)closeSheet()}},box);
+  document.getElementById('layer').appendChild(ovl);
+  return body;
+}
+/* fields: {k,label,type,value,options:[[value,text]]} ; type pick = choose or type a new name */
+function form(title,fields,onSave,onDelete){
+  var body=sheet(title),inputs={};
+  fields.forEach(function(f){
+    var i,extra=null;
+    if(f.type==='check'){
+      i=el('input',{type:'checkbox',checked:f.value});
+      body.appendChild(el('label',{'class':'ck'},i,f.label));inputs[f.k]=i;return;
+    }
+    if(f.type==='select'||f.type==='pick'){
+      var opts=f.options.slice();if(f.type==='pick')opts.push(['__new',t('newOne')]);
+      i=el('select',null,opts.map(function(o){return el('option',{value:o[0]},o[1])}));
+      i.value=f.value!==undefined&&f.value!==''?f.value:(opts[0]?opts[0][0]:'');
+      if(f.type==='pick'){
+        extra=el('input',{type:'text',placeholder:t('newName'),'aria-label':t('newName')+' '+f.label});
+        var show=function(){extra.style.display=i.value==='__new'?'':'none';extra.style.marginTop='6px'};
+        i.addEventListener('change',show);show();i.extra=extra;
+      }
+    }else if(f.type==='textarea')i=el('textarea',{value:f.value||''});
+    else i=el('input',{type:f.type||'text',value:f.value===undefined||f.value===null?'':f.value,step:f.type==='number'?'any':null,inputmode:f.type==='number'?'decimal':null,accept:f.accept});
+    var id='f_'+f.k;i.id=id;
+    body.appendChild(el('label',{'for':id},f.label));body.appendChild(i);if(extra)body.appendChild(extra);
+    inputs[f.k]=i;
+  });
+  var row=el('div',{'class':'btns'});
+  var save=btn(t('save'),function(){
+    var v={};
+    fields.forEach(function(f){
+      var i=inputs[f.k];
+      v[f.k]=f.type==='check'?i.checked:f.type==='file'?i.files[0]:i.value.trim();
+      if(f.type==='pick'&&i.value==='__new')v[f.k]={newName:i.extra.value.trim()};
+    });
+    save.disabled=true;
+    Promise.resolve(onSave(v)).then(function(ok){save.disabled=false;if(ok)closeSheet()});
+  });
+  row.appendChild(save);
+  if(onDelete){
+    var armed=false;
+    var d=btn(t('del'),function(){
+      if(!armed){armed=true;d.textContent=t('sure');return}
+      onDelete().then(function(ok){if(ok)closeSheet()});
+    },'del');
+    row.appendChild(d);
+  }
+  body.appendChild(row);
+}
+function saveRow(table,row){return act({a:'save',table:table,row:row})}
+function removeRow(table,id){return function(){return act({a:'remove',table:table,id:id})}}
+function num(v){return v===''?0:Number(String(v).replace(/,/g,''))}
+
+/* ---------- files ---------- */
+function upload(gid,file,category,orderId,quiet){
+  if(!file){toast(t('e_need_fields'));return Promise.resolve(false)}
+  if(file.size>30*1024*1024){toast(t('e_too_big'));return Promise.resolve(false)}
+  return new Promise(function(done){
+    var fr=new FileReader();
+    fr.onload=function(){done(act({a:'upload',grantId:gid,name:file.name,mime:file.type,category:category,orderId:orderId||'',b64:String(fr.result).split(',')[1]||''},quiet))};
+    fr.onerror=function(){toast(t('e_server'));done(false)};
+    fr.readAsDataURL(file);
+  });
+}
+function saveBlob(blob,name){
+  var a=el('a',{href:URL.createObjectURL(blob),download:name});
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+}
+function download(doc){
+  busy(true);
+  call({a:'download',token:S.auth.token,id:doc.id}).then(function(res){
+    busy(false);
+    if(!res.ok)return fail(res);
+    var bin=atob(res.b64),u=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    saveBlob(new Blob([u],{type:res.mime}),res.name);
+  });
+}
+
+/* ---------- Excel file (.xlsx) made in the browser ---------- */
+var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){var c=0xffffffff;for(var i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function zip(files){
+  var enc=new TextEncoder(),parts=[],dir=[],off=0;
+  function h(a){var u=[];a.forEach(function(x){for(var i=0;i<x[1];i++)u.push((x[0]>>>(8*i))&255)});return new Uint8Array(u)}
+  files.forEach(function(f){
+    var n=enc.encode(f[0]),d=enc.encode(f[1]),c=crc32(d);
+    var head=h([[0x04034b50,4],[20,2],[0x800,2],[0,2],[0,2],[0x21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]]);
+    dir.push(h([[0x02014b50,4],[20,2],[20,2],[0x800,2],[0,2],[0,2],[0x21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2],[0,2],[0,2],[0,2],[0,4],[off,4]]),n);
+    parts.push(head,n,d);off+=head.length+n.length+d.length;
+  });
+  var size=dir.reduce(function(s,x){return s+x.length},0);
+  var end=h([[0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[size,4],[off,4],[0,2]]);
+  return new Blob(parts.concat(dir,[end]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function xml(s){return String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+/* rows of cells: text, number, {f:formula,v:value} or {b:cell} for bold */
+function xlsx(sheetName,rows,widths){
+  function cell(c,ref){
+    var bold=false;if(c&&c.b!==undefined){bold=true;c=c.b}
+    if(c===''||c===null||c===undefined)return '';
+    if(typeof c==='number')return '<c r="'+ref+'" s="'+(bold?3:2)+'"><v>'+c+'</v></c>';
+    if(typeof c==='object')return '<c r="'+ref+'" s="'+(bold?3:2)+'"><f>'+xml(c.f)+'</f><v>'+c.v+'</v></c>';
+    return '<c r="'+ref+'" t="inlineStr" s="'+(bold?1:0)+'"><is><t xml:space="preserve">'+xml(c)+'</t></is></c>';
+  }
+  var data=rows.map(function(r,i){return '<row r="'+(i+1)+'">'+r.map(function(c,j){return cell(c,String.fromCharCode(65+j)+(i+1))}).join('')+'</row>'}).join('');
+  var cols=widths.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'}).join('');
+  var M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',P='http://schemas.openxmlformats.org/package/2006/relationships',D='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return zip([
+    ['[Content_Types].xml',D+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ['_rels/.rels',D+'<Relationships xmlns="'+P+'"><Relationship Id="rId1" Type="'+R+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',D+'<workbook xmlns="'+M+'" xmlns:r="'+R+'"><sheets><sheet name="'+xml(sheetName)+'" sheetId="1" r:id="rId1"/></sheets><calcPr fullCalcOnLoad="1"/></workbook>'],
+    ['xl/_rels/workbook.xml.rels',D+'<Relationships xmlns="'+P+'"><Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+R+'/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml',D+'<styleSheet xmlns="'+M+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="4" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/></cellXfs></styleSheet>'],
+    ['xl/worksheets/sheet1.xml',D+'<worksheet xmlns="'+M+'"><cols>'+cols+'</cols><sheetData>'+data+'</sheetData></worksheet>']
+  ]);
+}
+function ledgerExcel(g){
+  var votes=voteRows(g.id),entries=of('Entries',g.id).sort(function(a,b){return a.code<b.code?-1:a.code>b.code?1:0});
+  var B=function(x){return {b:x}};
+  var rows=[[B(g.title)],[g.code,g.pi,g.start+' to '+g.end],[],['Vote','Name','Year 1','Year 2','Virement','Allocation','Spent','Balance'].map(B)];
+  var first=5,es=first+votes.length+4,ee=es+Math.max(entries.length,1)-1;
+  votes.forEach(function(v,i){
+    var r=first+i;
+    rows.push([v.code,v.name,v.y1,v.y2,v.vir,{f:'C'+r+'+D'+r+'+E'+r,v:v.alloc},{f:'SUMPRODUCT(($A$'+es+':$A$'+ee+'=A'+r+')*$E$'+es+':$E$'+ee+')',v:v.spent},{f:'F'+r+'-G'+r,v:v.bal}]);
+  });
+  var last=first+votes.length-1;
+  var tot=['C','D','E','F','G','H'].map(function(c,i){
+    var val=sum(votes,function(v){return [v.y1,v.y2,v.vir,v.alloc,v.spent,v.bal][i]});
+    return B({f:'SUM('+c+first+':'+c+last+')',v:val});
+  });
+  rows.push([B('Total'),''].concat(tot),[],[B('Expenses')],['Vote','Date','Grant year','Details','Amount'].map(B));
+  entries.forEach(function(e){rows.push([e.code,e.date,e.year,e.description,e.amount])});
+  saveBlob(xlsx('Ledger',rows,[10,34,16,52,16,16,16,16]),'Ledger '+g.code.replace(/[^A-Za-z0-9]+/g,' ').trim()+'.xlsx');
+}
+
+/* ---------- screens ---------- */
+function globe(){
+  var NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');
+  [['viewBox','0 0 24 24'],['width','18'],['height','18'],['fill','none'],['stroke','currentColor'],['stroke-width','1.8'],['aria-hidden','true']].forEach(function(a){s.setAttribute(a[0],a[1])});
+  var p=document.createElementNS(NS,'path');p.setAttribute('d','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18');s.appendChild(p);return s;
+}
+/* a "pick" field may hold a new name: create it first, then give back its id */
+function ensure(table,val){
+  if(typeof val!=='object')return Promise.resolve(val);
+  if(!val.newName){toast(t('e_need_name'));return Promise.resolve(null)}
+  var find=function(){var x=S.data[table].filter(function(r){return r.name.toLowerCase()===val.newName.toLowerCase()})[0];return x?x.id:null};
+  if(find())return Promise.resolve(find());
+  return act({a:'save',table:table,row:{name:val.newName}},true).then(function(ok){return ok?find():null});
+}
+function header(title,sub,extra){
+  return el('header',null,el('div',{'class':'h'},el('h1',null,title),el('div',{'class':'sub'},sub)),extra,
+    el('button',{'class':'rb row','aria-label':'Change language',style:'gap:6px',onclick:function(){beep();S.lang=1-S.lang;put('lang',S.lang);render()}},globe(),S.lang?'BM':'EN'),
+    S.auth&&S.data?el('button',{'class':'rb','aria-label':t('settings'),onclick:function(){beep();settings()}},'⚙'):null);
+}
+function go(page,gid){S.page=page;if(gid)S.gid=gid;S.vf='';closeSheet();render();window.scrollTo(0,0)}
+function grantPicker(){
+  var list=grants();
+  var s=el('select',{'aria-label':t('grants'),onchange:function(){S.gid=s.value;S.vf='';render()}},list.map(function(g){return el('option',{value:g.id},(g.scheme?g.scheme+' · ':'')+g.code+(isClosed(g)?' ('+t('closed')+')':''))}));
+  s.value=S.gid;
+  return el('div',{style:'margin-bottom:10px'},s);
+}
+
+function reminders(){
+  var out=[],now=today();
+  grants().forEach(function(g){
+    var due=addMonths(g.end,3),list=of('Checklist',g.id),open=list.filter(function(c){return !c.done}).length;
+    if(isClosed(g)){
+      if(!open)return;
+      var d=daysTo(due);
+      out.push({cls:d<=14?'r':'',g:g,go:'check',text:g.scheme+': '+t('finalDue')+' '+fd(due)+' ('+(d<0?t('overdue')+' '+(-d):t('inDays')+' '+d)+' '+t('days')+'). '+open+' '+t('openItems')+'.'});
+    }else{
+      var left=daysTo(g.end);
+      if(left<=90)out.push({cls:left<=30?'r':'',g:g,text:g.scheme+': '+t('endsIn')+' '+left+' '+t('days')+' ('+fd(g.end)+').'});
+      String(g.progressMonths).split(',').forEach(function(m){
+        m=Number(m);if(!m)return;
+        var y=Number(now.slice(0,4)),first=y+'-'+('0'+m).slice(-2)+'-01';
+        if(daysTo(first)<-14)first=(y+1)+first.slice(4);
+        if(daysTo(first)<=45&&first<=g.end&&first>=g.start)out.push({cls:'',g:g,text:g.scheme+': '+t('progressDue')+' '+MONTHS[S.lang][m-1]+' '+first.slice(0,4)+'.'});
+      });
+    }
+  });
+  return out;
+}
+
+function grantCard(g){
+  var tt=totals(g.id),closed=isClosed(g);
+  return el('div',{'class':'card'},
+    el('div',{'class':'row sp'},el('div',{'class':'sm b grow'},g.scheme+' · '+g.code),chip((closed?t('closed'):t('ends'))+' '+fd(g.end),closed?'':'g')),
+    el('div',{'class':'b',style:'margin:6px 0'},g.title),
+    el('div',null,t('balance')+' ',el('b',{'class':'num'},money(tt.bal)),' '+t('of')+' ',el('span',{'class':'num'},money(tt.alloc))),
+    el('div',{'class':'bar'},el('i',{style:'width:'+Math.min(100,tt.alloc?tt.spent/tt.alloc*100:0)+'%'})),
+    el('div',{'class':'btns'},
+      btn(t('ledger'),function(){go('ledger',g.id)},'soft'),
+      btn(t('documents'),function(){go('docs',g.id)},'soft'),
+      closed?btn(t('checklist'),function(){go('check',g.id)},'soft'):null,
+      admin()?btn(t('edit'),function(){editGrant(g)},'soft mini'):null));
+}
+
+function scrHome(){
+  var active=grants().filter(function(g){return !isClosed(g)}),old=grants().filter(isClosed),rem=reminders();
+  return [header('GeranKu',t('myGrants')+(admin()?'':' · '+t('viewOnly'))),
+    rem.length?[el('h2',{style:'margin-top:0'},t('reminders')),rem.map(function(r){return el('div',{'class':'note '+r.cls+(r.go?' tap':''),onclick:r.go?function(){go(r.go,r.g.id)}:null},r.text)})]:null,
+    active.length?[el('h2',null,t('active')),active.map(grantCard),admin()?btn(t('addGrant'),startWizard):null]
+      :el('div',{'class':'card',style:'border:2px dashed #94a3b8;text-align:center'},el('div',{'class':'b',style:'margin-bottom:10px'},t('noActive')),admin()?btn(t('addGrant'),startWizard):null),
+    old.length?[el('h2',null,t('history')),old.map(grantCard)]:null,
+    el('div',{'class':'cr'},CREDIT)];
+}
+
+function scrLedger(){
+  var g=curGrant();if(!g)return [header(t('ledger'),''),el('div',{'class':'card'},t('noActive'))];
+  var votes=voteRows(g.id),tt=totals(g.id);
+  var entries=of('Entries',g.id).filter(function(e){return !S.vf||e.code===S.vf});
+  return [header(t('ledger'),g.code),grantPicker(),
+    el('div',{'class':'card'},el('div',{'class':'row sp'},
+      [['allocated',tt.alloc],['spent',tt.spent],['balance',tt.bal]].map(function(x){return el('div',null,el('div',{'class':'sm'},t(x[0])),el('div',{'class':'b num'},money(x[1])))}))),
+    votes.map(function(v){
+      return el('div',{'class':'card tap',onclick:function(){beep();S.vf=S.vf===v.code?'':v.code;render()},style:S.vf===v.code?'outline:2px solid #1d4ed8':''},
+        el('div',{'class':'row sp'},el('div',{'class':'grow'},el('div',{'class':'b'},v.code),el('div',{'class':'sm'},v.name)),
+          el('div',{style:'text-align:right'},el('div',{'class':'b num',style:v.bal<0?'color:#b91c1c':''},money(v.bal)),el('div',{'class':'sm num'},t('of')+' '+money(v.alloc)))),
+        el('div',{'class':'bar'},el('i',{style:'width:'+Math.max(0,Math.min(100,v.alloc?v.spent/v.alloc*100:0))+'%'})));
+    }),
+    el('div',{'class':'btns'},admin()?btn(t('addExp'),function(){expenseForm(g)}):null,btn(t('excel'),function(){ledgerExcel(g)},'soft')),
+    el('h2',null,t('expenses')+(S.vf?' · '+S.vf:'')),
+    entries.length?entries.slice().sort(function(a,b){return (b.date||'')>(a.date||'')?1:(b.date||'')<(a.date||'')?-1:(a.code<b.code?-1:a.code>b.code?1:0)}).map(function(e){
+      return el('div',{'class':'card'+(admin()?' tap':''),onclick:admin()?function(){beep();expenseForm(g,e)}:null},
+        el('div',{'class':'row sp'},el('div',{'class':'grow'},el('div',null,e.description),el('div',{'class':'sm'},[e.code,e.date?fd(e.date):'',e.year?t('year')+' '+e.year:''].filter(Boolean).join(' · '))),el('div',{'class':'b num'},money(e.amount))));
+    }):el('div',{'class':'card sm'},t('noEntries'))];
+}
+function expenseForm(g,e){
+  e=e||{date:today(),code:S.vf,year:''};
+  var votes=voteRows(g.id),warned=false;
+  form(t('expense'),[
+    {k:'code',label:t('vote'),type:'select',value:e.code,options:votes.map(function(v){return [v.code,v.code+' · '+v.name+' ('+money(v.bal)+')']})},
+    {k:'date',label:t('date'),type:'date',value:e.date},{k:'year',label:t('year'),value:e.year,type:'number'},
+    {k:'description',label:t('details'),type:'textarea',value:e.description},{k:'amount',label:t('amount'),type:'number',value:e.amount}
+  ],function(v){
+    var vr=votes.filter(function(x){return x.code===v.code})[0];
+    var extra=num(v.amount)-(e.id&&e.code===v.code?e.amount:0);
+    if(vr&&extra>vr.bal+.001&&!warned){warned=true;toast(t('overVote'));return false}
+    return saveRow('Entries',{id:e.id,grantId:g.id,code:v.code,date:v.date,year:v.year,description:v.description,amount:num(v.amount),orderId:e.orderId||''});
+  },e.id?removeRow('Entries',e.id):null);
+}
+
+/* ----- quotations ----- */
+var UNITS={mg:['g',.001],g:['g',1],kg:['g',1000],'µL':['mL',.001],mL:['mL',1],L:['mL',1000],unit:['unit',1],pack:['pack',1],box:['box',1]};
+function unitPrice(q,chem){
+  var u=UNITS[q.unit]||['unit',1],amt=q.size*u[1],base=u[0];
+  if(base==='mL'&&chem&&chem.density>0){amt*=chem.density;base='g'}
+  return amt>0?{v:q.price/amt,base:base}:null;
+}
+function requests(){var seen=[];(S.data.Quotes||[]).forEach(function(q){if(seen.indexOf(q.request)<0)seen.push(q.request)});return seen}
+function byChem(req){
+  var map={},order=[];
+  S.data.Quotes.filter(function(q){return q.request===req}).forEach(function(q){if(!map[q.chemicalId]){map[q.chemicalId]=[];order.push(q.chemicalId)}map[q.chemicalId].push(q)});
+  return order.map(function(id){return {chem:byId('Chemicals',id),quotes:map[id]}});
+}
+function scrQuotes(){
+  var tabs=el('div',{'class':'tabs'},['compare','suppliers','chemicals'].map(function(k){return el('button',{'class':S.qtab===k?'on':'',onclick:function(){beep();S.qtab=k;render()}},t(k))}));
+  var out=[header(t('quoteTitle'),''),tabs];
+  if(S.qtab==='suppliers'){
+    return out.concat(admin()?btn(t('addSup'),function(){supplierForm()}):null,el('div',{style:'height:10px'}),
+      S.data.Suppliers.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).map(function(s){
+        return el('div',{'class':'card'+(admin()?' tap':''),onclick:admin()?function(){beep();supplierForm(s)}:null},el('div',{'class':'b'},s.name),el('div',{'class':'sm'},[s.contact,s.phone,s.email,s.note].filter(Boolean).join(' · ')));
+      }));
+  }
+  if(S.qtab==='chemicals'){
+    return out.concat(admin()?btn(t('addChem'),function(){chemForm()}):null,el('div',{style:'height:10px'}),
+      S.data.Chemicals.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).map(function(c){
+        return el('div',{'class':'card'+(admin()?' tap':''),onclick:admin()?function(){beep();chemForm(c)}:null},el('div',{'class':'b'},c.name),el('div',{'class':'sm'},[c.cas?'CAS '+c.cas:'',c.density?c.density+' g/mL':'',c.note].filter(Boolean).join(' · ')));
+      }));
+  }
+  var reqs=requests();
+  if(reqs.indexOf(S.req)<0)S.req=reqs[reqs.length-1]||null;
+  if(S.req){
+    var sel=el('select',{'aria-label':t('request'),onchange:function(){S.req=sel.value;render()}},reqs.map(function(r){return el('option',{value:r},r)}));
+    sel.value=S.req;out.push(el('div',{style:'margin-bottom:10px'},sel));
+  }
+  out.push(el('div',{'class':'btns',style:'margin:0 0 10px'},admin()?btn(t('newQuote'),function(){quoteForm()}):null,S.req?btn(t('finalList'),finalList,'soft'):null));
+  if(S.req)byChem(S.req).forEach(function(group){
+    var best={},bases={};
+    group.quotes.forEach(function(q){var u=unitPrice(q,group.chem);if(u){bases[u.base]=(bases[u.base]||0)+1;if(best[u.base]===undefined||u.v<best[u.base])best[u.base]=u.v}});
+    out.push(el('div',{'class':'card'},el('div',{'class':'b'},group.chem?group.chem.name:'—'),
+      group.quotes.slice().sort(function(a,b){var x=unitPrice(a,group.chem),y=unitPrice(b,group.chem);return (x?x.v:0)-(y?y.v:0)}).map(function(q){
+        var u=unitPrice(q,group.chem),low=u&&bases[u.base]>1&&Math.abs(u.v-best[u.base])<1e-9;
+        return el('div',{style:'border-top:1px solid #e2e8f0;margin-top:8px;padding-top:8px'},
+          el('div',{'class':'row sp'},
+            el('div',{'class':'grow'},el('div',{'class':'b'},nameOf('Suppliers',q.supplierId)),el('div',{'class':'sm'},[q.brand,q.size+' '+q.unit,q.lead].filter(Boolean).join(' · '))),
+            el('div',{style:'text-align:right'},el('div',{'class':'b num'},money(q.price)),u?el('div',{'class':'sm num'},money(u.v)+'/'+u.base):null,low?chip(t('lowest'),'g'):null)),
+          el('div',{'class':'btns',style:'margin-top:6px'},admin()?[btn(q.chosen?t('chosen'):t('choose'),function(){act({a:'choose',id:q.id},true)},'mini '+(q.chosen?'':'soft')),btn(t('edit'),function(){quoteForm(q)},'soft mini')]:(q.chosen?chip(t('chosen'),'bl'):null)));
+      }),
+      bases.g&&bases.mL?el('div',{'class':'sm',style:'margin-top:8px'},t('needDensity')):null));
+  });
+  return out;
+}
+function quoteForm(q){
+  q=q||{request:S.req||'',qty:1,unit:'g',supplierId:'',chemicalId:''};
+  var opt=function(tb){return S.data[tb].slice().sort(function(a,b){return a.name.localeCompare(b.name)}).map(function(x){return [x.id,x.name]})};
+  form(t('newQuote').replace('+ ',''),[
+    {k:'request',label:t('request'),value:q.request},
+    {k:'chemicalId',label:t('chemical'),type:'pick',value:q.chemicalId,options:opt('Chemicals')},
+    {k:'supplierId',label:t('supplier'),type:'pick',value:q.supplierId,options:opt('Suppliers')},
+    {k:'brand',label:t('brand'),value:q.brand},{k:'size',label:t('size'),type:'number',value:q.size},
+    {k:'unit',label:t('unit'),type:'select',value:q.unit,options:Object.keys(UNITS).map(function(u){return [u,u]})},
+    {k:'price',label:t('price'),type:'number',value:q.price},{k:'qty',label:t('qty'),type:'number',value:q.qty},{k:'lead',label:t('lead'),value:q.lead}
+  ],function(v){
+    if(!v.request||!(num(v.size)>0)||!(num(v.price)>0)){toast(t('e_need_fields'));return false}
+    return ensure('Chemicals',v.chemicalId).then(function(cid){
+      return cid?ensure('Suppliers',v.supplierId).then(function(sid){
+        if(!sid)return false;
+        S.req=v.request;
+        return saveRow('Quotes',{id:q.id,grantId:q.grantId||(curGrant()||{}).id||'',request:v.request,chemicalId:cid,supplierId:sid,brand:v.brand,size:num(v.size),unit:v.unit,price:num(v.price),qty:num(v.qty)||1,lead:v.lead,chosen:!!q.chosen});
+      }):false;
+    });
+  },q.id?removeRow('Quotes',q.id):null);
+}
+function supplierForm(s){
+  s=s||{};
+  form(t('supplier'),[{k:'name',label:t('name'),value:s.name},{k:'contact',label:t('contact'),value:s.contact},{k:'phone',label:t('phone'),type:'tel',value:s.phone},{k:'email',label:t('email'),type:'email',value:s.email},{k:'note',label:t('note'),type:'textarea',value:s.note}],
+    function(v){v.id=s.id;return saveRow('Suppliers',v)},s.id?removeRow('Suppliers',s.id):null);
+}
+function chemForm(c){
+  c=c||{};
+  form(t('chemical'),[{k:'name',label:t('name'),value:c.name},{k:'cas',label:t('cas'),value:c.cas},{k:'density',label:t('density'),type:'number',value:c.density||''},{k:'note',label:t('note'),type:'textarea',value:c.note}],
+    function(v){v.id=c.id;v.density=num(v.density);return saveRow('Chemicals',v)},c.id?removeRow('Chemicals',c.id):null);
+}
+function finalList(){
+  var body=sheet(t('finalTitle')+' · '+S.req),groups=byChem(S.req),lines=[],missing=[];
+  groups.forEach(function(g){
+    var q=g.quotes.filter(function(x){return x.chosen})[0],name=g.chem?g.chem.name:'—';
+    if(q)lines.push({item:name+' ('+[q.brand,q.size+' '+q.unit].filter(Boolean).join(', ')+')',qty:q.qty||1,price:q.price,total:r2((q.qty||1)*q.price),company:nameOf('Suppliers',q.supplierId),lead:q.lead});
+    else missing.push(name);
+  });
+  if(!lines.length){body.appendChild(el('div',{'class':'card',style:'margin-top:12px'},t('nothingChosen')));return}
+  lines.sort(function(a,b){return a.company.localeCompare(b.company)});
+  var total=sum(lines,function(l){return l.total});
+  lines.forEach(function(l,i){body.appendChild(el('div',{'class':'card',style:'margin:10px 0 0'},el('div',{'class':'row sp'},el('div',{'class':'grow'},el('div',{'class':'b'},(i+1)+'. '+l.item),el('div',{'class':'sm'},l.company+' · '+l.qty+' × '+money(l.price)+(l.lead?' · '+l.lead:''))),el('div',{'class':'b num'},money(l.total)))))});
+  add(body,[el('div',{'class':'card row sp',style:'margin-top:10px'},el('div',{'class':'b'},t('total')),el('div',{'class':'b num'},money(total))),
+    missing.length?el('div',{'class':'note'},t('notChosen')+': '+missing.join(', ')):null,
+    btn(t('excel'),function(){
+      var B=function(x){return {b:x}};
+      var rows=[['No','Item','Quantity','Unit price (RM)','Total (RM)','Company','Shipment term'].map(B)];
+      lines.forEach(function(l,i){rows.push([String(i+1),l.item,l.qty,l.price,{f:'C'+(i+2)+'*D'+(i+2),v:l.total},l.company,l.lead])});
+      rows.push(['',B('Total'),'','',B({f:'SUM(E2:E'+(lines.length+1)+')',v:total})]);
+      saveBlob(xlsx('Finalised list',rows,[6,52,10,16,14,24,20]),'Finalised list '+S.req.replace(/[^A-Za-z0-9]+/g,' ').trim()+'.xlsx');
+    })]);
+}
+
+/* ----- orders ----- */
+function scrOrders(){
+  var g=curGrant();if(!g)return [header(t('orders'),''),el('div',{'class':'card'},t('noActive'))];
+  var list=of('Orders',g.id).slice().sort(function(a,b){return a.po<b.po?1:-1});
+  return [header(t('orders'),g.code),grantPicker(),admin()?btn(t('addOrder'),function(){orderForm(g)}):null,el('div',{style:'height:10px'}),
+    list.length?list.map(function(o){
+      var rec=of('Entries',g.id).filter(function(e){return e.orderId===o.id})[0],docs=of('Docs',g.id).filter(function(d){return d.orderId===o.id});
+      return el('div',{'class':'card'},
+        el('div',{'class':'row sp'},el('div',{'class':'grow'},el('div',{'class':'b'},o.po||'—'),el('div',{'class':'sm'},nameOf('Suppliers',o.supplierId)+' · '+o.code+(o.date?' · '+fd(o.date):''))),el('div',{'class':'b num'},money(o.amount))),
+        o.items?el('div',null,o.items):null,
+        el('div',{'class':'row',style:'flex-wrap:wrap;margin-top:6px'},
+          o.cancelled?chip(t('isCancelled'),'r'):[o.hasPO?chip('PO ✓','g'):chip('PO —'),o.hasDO?chip('DO ✓','g'):chip('DO —'),o.hasInv?chip('Invoice ✓','g'):chip('Invoice —'),o.hasDO?chip(t('delivered'),'bl'):o.hasPO&&!isClosed(g)?chip(t('waiting'),'y'):null],
+          rec?chip(t('inLedger'),'bl'):null),
+        o.note?el('div',{'class':'sm',style:'margin-top:6px'},o.note):null,
+        rec&&Math.abs(rec.amount-o.amount)>.005?el('div',{'class':'sm',style:'color:#b91c1c'},t('ledger')+': '+money(rec.amount)):null,
+        docs.map(docRow),
+        admin()?el('div',{'class':'btns'},btn(t('edit'),function(){orderForm(g,o)},'soft mini'),btn(t('attach'),function(){docForm(g,o.id)},'soft mini'),!rec&&!o.cancelled?btn(t('toLedger'),function(){act({a:'orderToLedger',id:o.id})},'mini'):null):null);
+    }):el('div',{'class':'card sm'},t('noEntries'))];
+}
+function orderForm(g,o){
+  o=o||{date:today(),hasPO:true};
+  form(t('orders'),[
+    {k:'po',label:t('po'),value:o.po},
+    {k:'supplierId',label:t('supplier'),type:'pick',value:o.supplierId,options:S.data.Suppliers.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).map(function(s){return [s.id,s.name]})},
+    {k:'code',label:t('vote'),type:'select',value:o.code,options:voteRows(g.id).map(function(v){return [v.code,v.code+' · '+v.name]})},
+    {k:'amount',label:t('amount'),type:'number',value:o.amount},{k:'date',label:t('date'),type:'date',value:o.date},{k:'items',label:t('items'),type:'textarea',value:o.items},
+    {k:'hasPO',label:t('hasPO'),type:'check',value:o.hasPO},{k:'hasDO',label:t('hasDO'),type:'check',value:o.hasDO},{k:'hasInv',label:t('hasInv'),type:'check',value:o.hasInv},{k:'cancelled',label:t('cancelled'),type:'check',value:o.cancelled},
+    {k:'note',label:t('note'),type:'textarea',value:o.note}
+  ],function(v){
+    return ensure('Suppliers',v.supplierId).then(function(sid){
+      if(!sid)return false;
+      v.supplierId=sid;v.id=o.id;v.grantId=g.id;v.amount=num(v.amount);return saveRow('Orders',v);
+    });
+  },o.id?removeRow('Orders',o.id):null);
+}
+
+/* ----- virement ----- */
+function scrVirement(){
+  var g=curGrant();if(!g)return [header(t('virement'),''),el('div',{'class':'card'},t('noActive'))];
+  var votes=voteRows(g.id),inputs={},cells={},status=el('div',{'class':'sm b',style:'margin:8px 0'},'');
+  function changes(){return votes.map(function(v){return {code:v.code,amount:r2(num(inputs[v.code].value)||0)}}).filter(function(c){return c.amount})}
+  function update(){
+    var diff=sum(changes(),function(c){return c.amount}),low=false;
+    votes.forEach(function(v){var n=r2(v.alloc+(num(inputs[v.code].value)||0));cells[v.code].textContent=money(n).replace('RM','');var bad=n<v.spent-.005;cells[v.code].style.color=bad?'#b91c1c':'';low=low||bad});
+    status.textContent=low?t('belowSpent'):Math.abs(diff)>.005?t('mustZero')+' '+money(diff):changes().length?t('balanced'):'';
+  }
+  var table=el('table',null,el('tr',null,el('th',null,t('vote')),el('th',null,t('balance')),el('th',null,t('change')),el('th',null,t('newAlloc'))),
+    votes.map(function(v){
+      inputs[v.code]=el('input',{type:'number',step:'any',inputmode:'decimal','aria-label':t('change')+' '+v.code,oninput:update,placeholder:'0'});
+      cells[v.code]=el('td',{'class':'num'},money(v.alloc).replace('RM',''));
+      return el('tr',null,el('td',{'class':'b'},v.code),el('td',{'class':'num'},money(v.bal).replace('RM','')),el('td',null,inputs[v.code]),cells[v.code]);
+    }));
+  var name=el('input',{type:'text','aria-label':t('label'),value:''}),date=el('input',{type:'date','aria-label':t('date'),value:today()});
+  function submit(st){
+    var c=changes();
+    if(!c.length||Math.abs(sum(c,function(x){return x.amount}))>.005){toast(t('e_not_balanced'));return}
+    act({a:'virement',grantId:g.id,label:name.value.trim(),date:date.value,status:st,changes:c});
+  }
+  var batches={},order=[];
+  of('Virements',g.id).forEach(function(m){if(!batches[m.batch]){batches[m.batch]=[];order.push(m.batch)}batches[m.batch].push(m)});
+  order.sort(function(a,b){return batches[a][0].date<batches[b][0].date?1:-1});
+  return [header(t('virement'),g.code),grantPicker(),
+    admin()?el('div',{'class':'card'},el('div',{'class':'b'},t('planner')),table,status,el('label',null,t('label')),name,el('label',null,t('date')),date,
+      el('div',{'class':'btns'},btn(t('savePlan'),function(){submit('planned')},'soft'),btn(t('saveApproved'),function(){submit('approved')}))):null,
+    el('h2',null,t('past')),
+    order.length?order.map(function(k){
+      var m=batches[k],ok=m[0].status==='approved',armed=false;
+      var del=admin()?btn(t('del'),function(){if(!armed){armed=true;del.textContent=t('sure');return}act({a:'virementRemove',batch:k})},'del mini'):null;
+      return el('div',{'class':'card'},el('div',{'class':'row sp'},el('div',null,el('div',{'class':'b'},m[0].label),el('div',{'class':'sm'},fd(m[0].date))),chip(ok?t('approved'):t('planned'),ok?'g':'y')),
+        m.map(function(x){return el('div',{'class':'row sp'},el('span',null,x.code),el('span',{'class':'num'},(x.amount>0?'+':'')+money(x.amount)))}),
+        admin()?el('div',{'class':'btns'},!ok?btn(t('markApproved'),function(){act({a:'virementStatus',batch:k})},'mini'):null,del):null);
+    }):el('div',{'class':'card sm'},t('noEntries'))];
+}
+
+/* ----- documents ----- */
+function docRow(d){
+  return el('div',{'class':'row',style:'border-top:1px solid #e2e8f0;margin-top:8px;padding-top:8px'},
+    el('div',{'class':'grow',style:'overflow-wrap:anywhere'},el('div',null,d.name),el('div',{'class':'sm'},[fd(d.date),d.size?(d.size>1048576?(d.size/1048576).toFixed(1)+' MB':Math.ceil(d.size/1024)+' KB'):''].filter(Boolean).join(' · '))),
+    d.url?btn(t('open'),function(){window.open(d.url,'_blank','noopener')},'soft mini'):btn(t('download'),function(){download(d)},'soft mini'),
+    admin()?btn('✕',function(){
+      var body=sheet(t('del'));add(body,[el('div',{'class':'card',style:'margin-top:12px;overflow-wrap:anywhere'},d.name),btn(t('del'),function(){act({a:'remove',table:'Docs',id:d.id}).then(function(ok){if(ok)closeSheet()})},'del')]);
+    },'soft mini'):null);
+}
+function docForm(g,orderId,link){
+  var cats=CATS.map(function(c){return [c,t(c)]});
+  var first={k:'category',label:t('category'),type:'select',options:cats,value:orderId?'cOrders':'cLetters'};
+  if(link)form(t('addLink').replace('+ ',''),[first,{k:'name',label:t('name')},{k:'url',label:t('link'),type:'url'}],function(v){
+    if(!v.name){toast(t('e_need_name'));return false}
+    v.grantId=g.id;v.orderId=orderId||'';return saveRow('Docs',v);
+  });
+  else form(t('upload').replace('+ ',''),[first,{k:'file',label:t('file'),type:'file'}],function(v){return upload(g.id,v.file,v.category,orderId)});
+}
+function scrDocs(){
+  var g=curGrant(),docs=of('Docs',g.id);
+  return [header(t('documents'),g.code),grantPicker(),
+    admin()?el('div',{'class':'btns',style:'margin:0 0 10px'},btn(t('upload'),function(){docForm(g)}),btn(t('addLink'),function(){docForm(g,'',true)},'soft')):null,
+    docs.length?CATS.map(function(c){
+      var list=docs.filter(function(d){return (CATS.indexOf(d.category)<0?'cOther':d.category)===c});
+      return list.length?el('div',{'class':'card'},el('div',{'class':'b'},t(c)),list.map(docRow)):null;
+    }):el('div',{'class':'card sm'},t('noDocs'))];
+}
+
+/* ----- final report checklist ----- */
+function scrCheck(){
+  var g=curGrant(),list=of('Checklist',g.id),due=addMonths(g.end,3),n=list.filter(function(c){return c.done}).length,d=daysTo(due);
+  return [header(t('checklist'),g.code),
+    el('div',{'class':'note'+(d<0&&n<list.length?' r':'')},t('ends')+' '+fd(g.end)+'. '+t('finalDue')+' '+fd(due)+(n<list.length&&d<0?' ('+t('overdue')+' '+(-d)+' '+t('days')+')':'')+'. '+n+'/'+list.length+' '+t('done')+'.'),
+    el('div',{'class':'card'},list.map(function(c){
+      var ms=S.lang===1&&CHECK_MS[c.title];
+      var box=el('input',{type:'checkbox',checked:c.done,disabled:!admin(),onchange:function(){beep();saveRow('Checklist',{id:c.id,done:box.checked})}});
+      return el('div',{'class':'row'},el('label',{'class':'ck grow'},box,el('span',null,ms?ms[0]:c.title,el('span',{'class':'sm',style:'display:block'},ms?ms[1]:c.note))),
+        admin()?btn(t('edit'),function(){checkForm(g,c)},'soft mini'):null);
+    })),
+    admin()?btn(t('addItem'),function(){checkForm(g)},'soft'):null,
+    el('div',{style:'height:8px'}),btn(t('documents'),function(){go('docs',g.id)},'soft')];
+}
+function checkForm(g,c){
+  c=c||{};
+  form(t('item'),[{k:'title',label:t('item'),value:c.title},{k:'note',label:t('note'),value:c.note}],
+    function(v){v.id=c.id;v.grantId=g.id;return saveRow('Checklist',v)},c.id?removeRow('Checklist',c.id):null);
+}
+
+/* ----- add and edit a grant ----- */
+function startWizard(){
+  S.wizard={step:1,g:{title:'',scheme:'',code:'',pi:'',start:'',end:'',total:'',progressMonths:'2,8'},votes:VOTES.map(function(v){return {code:v[0],name:v[1],y1:'',y2:''}}),files:{}};
+  go('add');
+}
+function field(obj,k,label,type,onchange){
+  var i=el('input',{type:type||'text',value:obj[k],id:'w_'+k,step:type==='number'?'any':null,inputmode:type==='number'?'decimal':null,oninput:function(){obj[k]=i.value;if(onchange)onchange()}});
+  return [el('label',{'for':'w_'+k},label),i];
+}
+function scrWizard(){
+  var w=S.wizard,g=w.g,body=[];
+  function voteSum(){return sum(w.votes,function(v){return (num(v.y1)||0)+(num(v.y2)||0)})}
+  function move(n){w.step=n;render();window.scrollTo(0,0)}
+  if(w.step===1){
+    body=[el('div',{'class':'card'},field(g,'title',t('title')),field(g,'scheme',t('scheme')),field(g,'code',t('code')),field(g,'pi',t('pi')),field(g,'start',t('start'),'date'),field(g,'end',t('end'),'date'),field(g,'total',t('totalAmt'),'number')),
+      btn(t('next'),function(){
+        if(!g.title||!g.scheme||!g.code||!g.start||!g.end||g.end<g.start||!(num(g.total)>0)){toast(t('e_need_fields'));return}
+        move(2);
+      })];
+  }else if(w.step===2){
+    var tot=el('div',{'class':'note'});
+    var upd=function(){var s=voteSum(),ok=Math.abs(s-num(g.total))<.005;tot.textContent=t('sumIs')+' '+money(s)+' / '+money(num(g.total))+(ok?' ✓':'')};
+    upd();
+    body=[w.votes.map(function(v,i){
+        var inp=function(k,lab){var x=el('input',{type:'number',step:'any',inputmode:'decimal',value:v[k],'aria-label':v.code+' '+lab,placeholder:lab,oninput:function(){v[k]=x.value;upd()}});return x};
+        var head=v.custom?el('div',{'class':'grid2'},(function(){var c=el('input',{placeholder:t('voteCode'),value:v.code,oninput:function(){v.code=c.value.trim()}});return c})(),(function(){var c=el('input',{placeholder:t('voteName'),value:v.name,oninput:function(){v.name=c.value}});return c})())
+          :el('div',null,el('b',null,v.code),el('span',{'class':'sm'},' '+v.name));
+        return el('div',{'class':'card'},head,el('div',{'class':'grid2',style:'margin-top:8px'},inp('y1',t('y1')),inp('y2',t('y2'))));
+      }),
+      btn(t('addVote'),function(){w.votes.push({code:'',name:'',y1:'',y2:'',custom:true});render()},'soft'),el('div',{style:'height:10px'}),tot,
+      el('div',{'class':'btns'},btn(t('back'),function(){move(1)},'soft'),btn(t('next'),function(){
+        if(w.votes.some(function(v){return !v.code&&(num(v.y1)||num(v.y2))})){toast(t('e_need_votes'));return}
+        if(Math.abs(voteSum()-num(g.total))>.005){toast(t('e_total_mismatch'));return}
+        move(3);
+      }))];
+  }else{
+    var months=el('div',{'class':'grid2'},MONTHS[S.lang].map(function(m,i){
+      var set=String(g.progressMonths).split(',').filter(Boolean);
+      var c=el('input',{type:'checkbox',checked:set.indexOf(String(i+1))>=0,onchange:function(){
+        var now=String(g.progressMonths).split(',').filter(function(x){return x&&x!==String(i+1)});
+        if(c.checked)now.push(String(i+1));g.progressMonths=now.sort(function(a,b){return a-b}).join(',');
+      }});
+      return el('label',{'class':'ck'},c,m);
+    }));
+    var files=[['cLetters','approvalL'],['cProposal','proposalF'],['cOther','otherF']].map(function(f){
+      var i=el('input',{type:'file',id:'w_'+f[0],onchange:function(){w.files[f[0]]=i.files[0]}});
+      return [el('label',{'for':'w_'+f[0]},t(f[1])+(w.files[f[0]]?' ✓ '+w.files[f[0]].name:'')),i];
+    });
+    body=[el('div',{'class':'card'},el('div',{'class':'b'},t('progress')),months),
+      el('div',{'class':'note'},t('finalDue')+' '+fd(addMonths(g.end,3))),
+      el('div',{'class':'card'},files),
+      el('div',{'class':'btns'},btn(t('back'),function(){move(2)},'soft'),btn(t('saveGrant'),saveWizard))];
+  }
+  return [header(t('addGrant').replace('+ ',''),t('step')+' '+w.step+'/3'+(w.step===2?' · '+t('budget'):''))].concat(body);
+}
+function saveWizard(){
+  var w=S.wizard;if(w.saving)return;w.saving=true;
+  var g=Object.assign({},w.g,{total:num(w.g.total)});
+  var votes=w.votes.map(function(v){return {code:v.code,name:v.name,y1:num(v.y1)||0,y2:num(v.y2)||0}}).filter(function(v){return v.code});
+  var before=S.data.Grants.map(function(x){return x.id});
+  act({a:'addGrant',grant:g,votes:votes}).then(function(ok){
+    if(!ok){w.saving=false;return}
+    var made=S.data.Grants.filter(function(x){return before.indexOf(x.id)<0})[0];
+    S.wizard=null;S.gid=made.id;go('home');
+    Object.keys(w.files).reduce(function(p,cat){return p.then(function(){return w.files[cat]?upload(made.id,w.files[cat],cat,'',true):null})},Promise.resolve());
+  });
+}
+function editGrant(g){
+  var body=sheet(t('edit')+' · '+g.code);
+  add(body,el('div',{'class':'stack',style:'margin-top:12px'},
+    btn(t('details'),function(){
+      form(g.code,[{k:'title',label:t('title'),type:'textarea',value:g.title},{k:'scheme',label:t('scheme'),value:g.scheme},{k:'code',label:t('code'),value:g.code},{k:'pi',label:t('pi'),value:g.pi},{k:'start',label:t('start'),type:'date',value:g.start},{k:'end',label:t('end'),type:'date',value:g.end},{k:'total',label:t('totalAmt'),type:'number',value:g.total},{k:'progressMonths',label:t('progress')+' (2,8)',value:g.progressMonths},{k:'closed',label:t('markClosed'),type:'check',value:g.closed}],
+        function(v){v.id=g.id;v.total=num(v.total);return saveRow('Grants',v)});
+    },'soft'),
+    voteRows(g.id).map(function(v){return btn(t('vote')+' '+v.code+' · '+money(r2(v.y1+v.y2)),function(){voteForm(g,v)},'soft')}),
+    btn(t('addVote'),function(){voteForm(g)},'soft'),
+    btn(t('removeGrant'),function(){act({a:'removeGrant',id:g.id}).then(function(ok){if(ok){S.gid=null;closeSheet()}})},'del')));
+}
+function voteForm(g,v){
+  v=v||{y1:0,y2:0};
+  form(t('vote'),[{k:'code',label:t('voteCode'),value:v.code},{k:'name',label:t('voteName'),value:v.name},{k:'y1',label:t('y1')+' (RM)',type:'number',value:v.y1},{k:'y2',label:t('y2')+' (RM)',type:'number',value:v.y2}],
+    function(x){return saveRow('Votes',{id:v.id,grantId:g.id,code:x.code,name:x.name,y1:num(x.y1),y2:num(x.y2)})},v.id?removeRow('Votes',v.id):null);
+}
+
+/* ----- settings ----- */
+function settings(){
+  var body=sheet(t('settings'));
+  var sc=el('input',{type:'checkbox',checked:S.sound,onchange:function(){S.sound=sc.checked;put('sound',S.sound);beep('ok')}});
+  add(body,el('div',{'class':'stack',style:'margin-top:12px'},
+    el('div',{'class':'card',style:'margin:0'},el('label',{'class':'ck'},sc,t('sound'))),
+    btn(t('refresh'),function(){closeSheet();load()},'soft'),
+    admin()&&S.data.sheetUrl?btn(t('openSheet'),function(){window.open(S.data.sheetUrl,'_blank','noopener')},'soft'):null,
+    btn(t('guide'),function(){add(sheet(t('guide')),el('div',{'class':'card',style:'margin-top:12px;white-space:pre-line'},t('guideText')))},'soft'),
+    btn(t('lock'),lock,'soft'),
+    el('div',{'class':'cr'},CREDIT)));
+}
+
+/* ----- lock screen ----- */
+function scrLock(){
+  if(!url()){
+    var u=el('input',{type:'url','aria-label':'URL',placeholder:'https://script.google.com/macros/s/…/exec'});
+    return [header('GeranKu',''),el('div',{'class':'card'},el('label',null,t('urlAsk')),u,el('div',{style:'height:10px'}),btn(t('save'),function(){
+      var v=u.value.trim();if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(v)){toast(t('e_bad_link'));return}put('url',v);render();
+    })),el('div',{'class':'cr'},CREDIT)];
+  }
+  var pin=el('input',{type:'password',inputmode:'numeric',autocomplete:'current-password','aria-label':'PIN',onkeydown:function(e){if(e.key==='Enter')enter()}});
+  function enter(){
+    if(!pin.value)return;busy(true);
+    call({a:'login',pin:pin.value}).then(function(res){
+      busy(false);
+      if(!res.ok)return fail(res);
+      beep('ok');S.auth={token:res.token,role:res.role};put('auth',S.auth);render();load();
+    });
+  }
+  return [header('GeranKu',''),el('div',{'class':'card'},el('label',null,t('pin')),pin,el('div',{style:'height:10px'}),btn(t('unlock'),enter)),
+    !API_URL?btn(t('changeUrl'),function(){put('url',null);render()},'soft'):null,el('div',{'class':'cr'},CREDIT)];
+}
+
+var SCREENS={home:scrHome,ledger:scrLedger,quotes:scrQuotes,orders:scrOrders,virement:scrVirement,docs:scrDocs,check:scrCheck,add:scrWizard};
+function render(){
+  var app=document.getElementById('app');
+  var y=window.scrollY;
+  app.textContent='';
+  var old=document.querySelector('nav');if(old)old.remove();
+  document.documentElement.lang=S.lang?'ms':'en';
+  if(!S.auth||!url()){add(app,scrLock());return}
+  if(!S.data){add(app,[header('GeranKu',''),btn(t('refresh'),load),el('div',{style:'height:8px'}),btn(t('lock'),lock,'soft')]);return}
+  if((S.page==='docs'||S.page==='check')&&!curGrant())S.page='home';
+  if(S.page==='add'&&!S.wizard)S.page='home';
+  if(S.offline)app.appendChild(el('div',{'class':'note',style:'margin-top:10px'},t('offline')));
+  add(app,SCREENS[S.page]());
+  document.body.appendChild(el('nav',null,el('div',null,[['home','grants'],['ledger','ledger'],['quotes','quotes'],['orders','orders'],['virement','virement']].map(function(n){
+    var on=S.page===n[0]||(n[0]==='home'&&['docs','check','add'].indexOf(S.page)>=0);
+    return el('button',{'class':on?'on':'','aria-current':on?'page':null,onclick:function(){beep();go(n[0])}},t(n[1]));
+  }))));
+  window.scrollTo(0,y);
+}
+render();
+load();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
