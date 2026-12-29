@@ -92,7 +92,7 @@ var CREDIT = '© 2026 @nadasara256. All rights reserved.';
 var W = {
   grants:['Grants','Geran'],myGrants:['My grants','Geran saya'],ledger:['Ledger','Lejar'],quotes:['Quotes','Sebut harga'],quoteTitle:['Quotations','Sebut harga'],grantL:['Grant','Geran'],orderReq:['Order request','Permintaan pesanan'],noQuotes:['No quotations for this grant yet.','Belum ada sebut harga untuk geran ini.'],orders:['Orders','Pesanan'],virement:['Virement','Pindah vot'],documents:['Documents','Dokumen'],
   addGrant:['+ Add new grant','+ Tambah geran'],noActive:['No active grant yet','Belum ada geran aktif'],history:['History','Sejarah'],active:['Active','Aktif'],closed:['Closed','Ditutup'],ends:['Ends','Tamat'],
-  balance:['Balance','Baki'],of:['of','daripada'],allocated:['Allocated','Peruntukan'],spent:['Spent','Belanja'],vote:['Vote','Vot'],total:['Total','Jumlah'],
+  balance:['Balance','Baki'],received:['Funds received','Dana diterima'],availNow:['Available now','Baki tunai'],toCome:['Still to come','Belum diterima'],balAppr:['Balance of approved grant','Baki geran diluluskan'],receivedF:['Funds received so far (RM)','Dana diterima setakat ini (RM)'],of:['of','daripada'],allocated:['Allocated','Peruntukan'],spent:['Spent','Belanja'],vote:['Vote','Vot'],total:['Total','Jumlah'],
   checklist:['Final report checklist','Senarai semak laporan akhir'],edit:['Edit','Ubah'],save:['Save','Simpan'],cancel:['Cancel','Batal'],del:['Delete','Padam'],close:['Close','Tutup'],add:['Add','Tambah'],
   sure:['Tap again to delete','Tekan sekali lagi untuk padam'],saved:['Saved','Disimpan'],loading:['Please wait…','Sila tunggu…'],
   pin:['Enter your PIN','Masukkan PIN'],unlock:['Unlock','Buka'],urlAsk:['Paste the Web App URL from Apps Script','Tampal URL Web App daripada Apps Script'],
@@ -403,6 +403,7 @@ function ledgerExcel(g){
     rows.push([v.code,v.name,v.y1,v.y2,v.vir,{f:'C'+r+'+D'+r+'+E'+r,v:v.alloc},{f:'SUMPRODUCT(($A$'+es+':$A$'+ee+'=A'+r+')*$E$'+es+':$E$'+ee+')',v:v.spent},{f:'F'+r+'-G'+r,v:v.bal}]);
   });
   var last=first+votes.length-1;
+  if(g.received>0)rows[2]=[B('Funds received'),g.received,B('Available now'),{f:'B3-G'+(last+1),v:r2(g.received-sum(votes,function(v){return v.spent}))}];
   var tot=['C','D','E','F','G','H'].map(function(c,i){
     var val=sum(votes,function(v){return [v.y1,v.y2,v.vir,v.alloc,v.spent,v.bal][i]});
     return B({f:'SUM('+c+first+':'+c+last+')',v:val});
@@ -494,6 +495,7 @@ function ledgerPdf(g){
   d.text(fd(g.start)+' - '+fd(g.end)+'    |    '+t('asAt')+' '+fd(today()),9);
   d.gap(8);
   d.text([['allocated',tt.alloc],['spent',tt.spent],['balance',tt.bal]].map(function(x){return t(x[0])+': '+money(x[1])}).join('  |  '),11,true);
+  if(g.received>0)d.text(t('received')+': '+money(g.received)+'  |  '+t('availNow')+': '+money(r2(g.received-tt.spent)),11,true);
   d.gap(8);
   var v=[{x:40,w:56},{x:102,w:200},{x:308,w:78,right:1},{x:392,w:78,right:1},{x:477,w:78,right:1}];
   d.row(v,[t('vote'),t('name'),t('allocated'),t('spent'),t('balance')],9,true);d.line();
@@ -581,7 +583,8 @@ function grantCard(g){
   return el('div',{'class':'card'},
     el('div',{'class':'row sp'},el('div',{'class':'sm b grow'},g.scheme+' · '+g.code),chip((closed?t('closed'):t('ends'))+' '+fd(g.end),closed?'':'g')),
     el('div',{'class':'b',style:'margin:6px 0'},g.title),
-    el('div',null,t('balance')+' ',el('b',{'class':'num'},money(tt.bal)),' '+t('of')+' ',el('span',{'class':'num'},money(tt.alloc))),
+    g.received>0?el('div',null,t('availNow')+' ',el('b',{'class':'num',style:g.received<tt.spent?'color:#b91c1c':''},money(r2(g.received-tt.spent)))):null,
+    el('div',{'class':g.received>0?'sm':''},t(g.received>0?'balAppr':'balance')+' ',el('b',{'class':'num'},money(tt.bal)),' '+t('of')+' ',el('span',{'class':'num'},money(tt.alloc))),
     el('div',{'class':'bar'},el('i',{style:'width:'+Math.min(100,tt.alloc?tt.spent/tt.alloc*100:0)+'%'})),
     el('div',{'class':'btns'},
       btn(t('ledger'),function(){go('ledger',g.id)},'soft'),
@@ -606,7 +609,11 @@ function scrLedger(){
   var entries=of('Entries',g.id).filter(function(e){return !S.vf||e.code===S.vf});
   return [header(t('ledger'),g.code),grantPicker(),
     el('div',{'class':'card'},el('div',{'class':'row sp'},
-      [['allocated',tt.alloc],['spent',tt.spent],['balance',tt.bal]].map(function(x){return el('div',null,el('div',{'class':'sm'},t(x[0])),el('div',{'class':'b num'},money(x[1])))}))),
+      [['allocated',tt.alloc],['spent',tt.spent],['balance',tt.bal]].map(function(x){return el('div',null,el('div',{'class':'sm'},t(x[0])),el('div',{'class':'b num'},money(x[1])))})),
+      g.received>0?el('div',{style:'border-top:1px solid #e2e8f0;margin-top:10px;padding-top:10px'},
+        el('div',{'class':'sm'},t('availNow')),
+        el('div',{'class':'b num',style:'font-size:20px'+(g.received<tt.spent?';color:#b91c1c':'')},money(r2(g.received-tt.spent))),
+        el('div',{'class':'sm num'},t('received')+' '+money(g.received)+(g.total>g.received?' · '+t('toCome')+' '+money(r2(g.total-g.received)):''))):null),
     votes.map(function(v){
       var items=budgetItems(g.id,v.code),open=S.bd===g.id+'|'+v.code;
       return el('div',{'class':'card',style:S.vf===v.code?'outline:2px solid #1d4ed8':''},
@@ -971,8 +978,8 @@ function editGrant(g){
   var body=sheet(t('edit')+' · '+g.code);
   add(body,el('div',{'class':'stack',style:'margin-top:12px'},
     btn(t('details'),function(){
-      form(g.code,[{k:'title',label:t('title'),type:'textarea',value:g.title},{k:'scheme',label:t('scheme'),value:g.scheme},{k:'code',label:t('code'),value:g.code},{k:'pi',label:t('pi'),value:g.pi},{k:'start',label:t('start'),type:'date',value:g.start},{k:'end',label:t('end'),type:'date',value:g.end},{k:'total',label:t('totalAmt'),type:'number',value:g.total},{k:'progressMonths',label:t('progress')+' (2,8)',value:g.progressMonths},{k:'closed',label:t('markClosed'),type:'check',value:g.closed}],
-        function(v){v.id=g.id;v.total=num(v.total);return saveRow('Grants',v)});
+      form(g.code,[{k:'title',label:t('title'),type:'textarea',value:g.title},{k:'scheme',label:t('scheme'),value:g.scheme},{k:'code',label:t('code'),value:g.code},{k:'pi',label:t('pi'),value:g.pi},{k:'start',label:t('start'),type:'date',value:g.start},{k:'end',label:t('end'),type:'date',value:g.end},{k:'total',label:t('totalAmt'),type:'number',value:g.total},{k:'received',label:t('receivedF'),type:'number',value:g.received||''},{k:'progressMonths',label:t('progress')+' (2,8)',value:g.progressMonths},{k:'closed',label:t('markClosed'),type:'check',value:g.closed}],
+        function(v){v.id=g.id;v.total=num(v.total);v.received=num(v.received);return saveRow('Grants',v)});
     },'soft'),
     voteRows(g.id).map(function(v){return btn(t('vote')+' '+v.code+' · '+money(r2(v.y1+v.y2)),function(){voteForm(g,v)},'soft')}),
     btn(t('addVote'),function(){voteForm(g)},'soft'),
