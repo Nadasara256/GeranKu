@@ -76,6 +76,8 @@ table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{text-align:right;padding:6px 3px;border-bottom:1px solid #e2e8f0}
 th:first-child,td:first-child{text-align:left}
 td input{min-height:40px;padding:4px 6px;text-align:right;width:92px}
+button.sg{flex:none;width:40px;min-height:40px;border:1px solid #cbd5e1;border-radius:8px;background:#eef2ff;color:#1e3a8a;font-size:22px;font-weight:700;padding:0;cursor:pointer}
+button.sg.neg{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
 .busy{position:fixed;inset:0;z-index:30;background:rgba(244,246,251,.6);display:flex;align-items:center;justify-content:center;font-weight:800}
 </style>
 </head>
@@ -106,7 +108,7 @@ var W = {
   newOne:['+ New…','+ Baharu…'],newName:['New name','Nama baharu'],name:['Name','Nama'],contact:['Contact person','Pegawai dihubungi'],phone:['Phone','Telefon'],email:['Email','E-mel'],note:['Note','Catatan'],cas:['CAS number','Nombor CAS'],density:['Density (g/mL)','Ketumpatan (g/mL)'],
   addSup:['+ Add supplier','+ Tambah pembekal'],addChem:['+ Add chemical','+ Tambah bahan kimia'],addOrder:['+ Add order','+ Tambah pesanan'],po:['PO number','Nombor PO'],items:['Items','Barang'],hasPO:['PO received','PO diterima'],hasDO:['Delivery order (DO) received','Nota hantaran (DO) diterima'],hasInv:['Invoice received','Invois diterima'],cancelled:['Order cancelled','Pesanan dibatalkan'],waiting:['Waiting delivery','Menunggu hantaran'],delivered:['Delivered','Telah dihantar'],toLedger:['Record in ledger','Rekod dalam lejar'],inLedger:['In ledger','Dalam lejar'],attach:['Attach file','Lampir fail'],isCancelled:['Cancelled','Dibatalkan'],
   budgetDet:['Budget details','Butiran peruntukan'],addBud:['+ Add item','+ Tambah butiran'],itemName:['Item','Perkara'],amtNow:['Amount (RM)','Amaun (RM)'],origAmt:['Original amount (RM), optional','Amaun asal (RM), pilihan'],origL:['Original','Asal'],itemsTot:['Items total','Jumlah butiran'],matches:['matches the vote allocation ✓','sama dengan peruntukan vot ✓'],notListed:['not listed yet','belum disenaraikan'],overAlloc:['more than the vote allocation','melebihi peruntukan vot'],editAmt:['Edit vote amount','Ubah amaun vot'],noItems:['No budget details yet','Belum ada butiran peruntukan'],needScript:['Update Code.gs in Apps Script first.','Kemas kini Code.gs dalam Apps Script dahulu.'],virShort:['Virement','Pindah vot'],
- planner:['Plan a virement','Rancang pindah vot'],change:['Change (+/−)','Ubah (+/−)'],newAlloc:['New','Baharu'],label:['Name of this virement','Nama pindah vot'],savePlan:['Save as plan','Simpan sebagai rancangan'],saveApproved:['Record as approved','Rekod sebagai diluluskan'],planned:['Plan','Rancangan'],approved:['Approved','Diluluskan'],markApproved:['Mark approved','Tanda diluluskan'],mustZero:['Money in and money out must be equal. Difference:','Wang masuk dan keluar mesti sama. Beza:'],balanced:['Balanced ✓','Seimbang ✓'],belowSpent:['A vote would fall below what is already spent.','Ada vot akan jadi kurang daripada yang telah dibelanjakan.'],past:['Virement records','Rekod pindah vot'],
+ planner:['Plan a virement','Rancang pindah vot'],change:['Change (+/−)','Ubah (+/−)'],virDet:['Virement details','Butiran pindah vot'],virStat:['Status','Status'],virNote:['Planned virements are not yet counted in the allocation or balance.','Pindah vot yang dirancang belum dikira dalam peruntukan atau baki.'],sign:['Plus or minus','Tambah atau tolak'],signHint:['Tap + to switch it to − (money taken out of that vote).','Tekan + untuk tukar kepada − (wang dikeluarkan daripada vot itu).'],newAlloc:['New','Baharu'],label:['Name of this virement','Nama pindah vot'],savePlan:['Save as plan','Simpan sebagai rancangan'],saveApproved:['Record as approved','Rekod sebagai diluluskan'],planned:['Plan','Rancangan'],approved:['Approved','Diluluskan'],markApproved:['Mark approved','Tanda diluluskan'],mustZero:['Money in and money out must be equal. Difference:','Wang masuk dan keluar mesti sama. Beza:'],balanced:['Balanced ✓','Seimbang ✓'],belowSpent:['A vote would fall below what is already spent.','Ada vot akan jadi kurang daripada yang telah dibelanjakan.'],past:['Virement records','Rekod pindah vot'],
   upload:['+ Upload document','+ Muat naik dokumen'],addLink:['+ Add Drive link','+ Tambah pautan Drive'],file:['File (up to 30 MB)','Fail (had 30 MB)'],category:['Group','Kumpulan'],link:['Link (https://…)','Pautan (https://…)'],download:['Download','Muat turun'],open:['Open','Buka'],noDocs:['No documents yet','Belum ada dokumen'],
   cLetters:['Letters and approval','Surat dan kelulusan'],cProposal:['Proposal','Kertas cadangan'],cOrders:['Orders','Pesanan'],cReports:['Reports and ledger','Laporan dan lejar'],cFinal:['Final report','Laporan akhir'],cOther:['Other','Lain-lain'],
   addItem:['+ Add item','+ Tambah perkara'],item:['Item','Perkara'],done:['done','selesai'],
@@ -393,6 +395,13 @@ function xlsx(sheetName,rows,widths){
     ['xl/worksheets/sheet1.xml',D+'<worksheet xmlns="'+M+'"><cols>'+cols+'</cols><sheetData>'+data+'</sheetData></worksheet>']
   ]);
 }
+/* every virement line of a grant, oldest first; lines of one virement stay together */
+function virRows(gid){
+  return of('Virements',gid).slice().sort(function(a,b){
+    var x=(a.date||'')+a.batch,y=(b.date||'')+b.batch;
+    return x<y?-1:x>y?1:a.code<b.code?-1:a.code>b.code?1:0;
+  });
+}
 function ledgerExcel(g){
   var votes=voteRows(g.id),entries=of('Entries',g.id).sort(function(a,b){return a.code<b.code?-1:a.code>b.code?1:0});
   var B=function(x){return {b:x}};
@@ -414,6 +423,12 @@ function ledgerExcel(g){
   if(bud.length){
     rows.push([],[B('Budget details')],['Vote','Item','Original','Details','Amount'].map(B));
     bud.forEach(function(b){rows.push([b.code,b.item,b.original||'',String(b.details||'').replace(/\n+/g,'; '),b.amount])});
+  }
+  var vir=virRows(g.id);
+  if(vir.length){
+    rows.push([],[B(t('virDet'))],['date','virement','vote','virStat','amount'].map(function(k){return B(t(k))}));
+    vir.forEach(function(m){rows.push([m.date,m.label,m.code,t(m.status==='approved'?'approved':'planned'),m.amount])});
+    if(vir.some(function(m){return m.status!=='approved'}))rows.push([t('virNote')]);
   }
   saveBlob(xlsx('Ledger',rows,[10,34,16,52,16,16,16,16]),'Ledger '+g.code.replace(/[^A-Za-z0-9]+/g,' ').trim()+'.xlsx');
 }
@@ -501,6 +516,18 @@ function ledgerPdf(g){
   d.row(v,[t('vote'),t('name'),t('allocated'),t('spent'),t('balance')],9,true);d.line();
   votes.forEach(function(x){d.row(v,[x.code,x.name,money(x.alloc),money(x.spent),money(x.bal)],9)});
   d.line();d.row(v,['',t('total'),money(tt.alloc),money(tt.spent),money(tt.bal)],9,true);
+  var vir=virRows(g.id);
+  if(vir.length){
+    var vc=[{x:40,w:62},{x:106,w:228},{x:340,w:48},{x:392,w:80},{x:477,w:78,right:1}];
+    var vh=function(){d.row(vc,[t('date'),t('virement'),t('vote'),t('virStat'),t('amount')],9,true);d.line()};
+    d.gap(14);d.room(70);d.text(t('virDet'),12,true);vh();d.repeat(vh);
+    vir.forEach(function(m,i){
+      var first=!i||vir[i-1].batch!==m.batch;
+      d.row(vc,[first?fd(m.date):'',first?m.label:'',m.code,t(m.status==='approved'?'approved':'planned'),(m.amount>0?'+':'')+money(m.amount)],9);
+    });
+    d.repeat(null);
+    if(vir.some(function(m){return m.status!=='approved'}))d.text(t('virNote'),9);
+  }
   d.gap(14);d.room(70);
   d.text(t('expenses'),12,true);
   /* the date column is left out when no expense has a date */
@@ -824,18 +851,21 @@ function orderForm(g,o){
 /* ----- virement ----- */
 function scrVirement(){
   var g=curGrant();if(!g)return [header(t('virement'),''),el('div',{'class':'card'},t('noActive'))];
-  var votes=voteRows(g.id),inputs={},cells={},status=el('div',{'class':'sm b',style:'margin:8px 0'},'');
-  function changes(){return votes.map(function(v){return {code:v.code,amount:r2(num(inputs[v.code].value)||0)}}).filter(function(c){return c.amount})}
+  var votes=voteRows(g.id),inputs={},neg={},cells={},status=el('div',{'class':'sm b',style:'margin:8px 0'},'');
+  /* phone number keyboards have no minus key, so the sign comes from the button beside each box */
+  function amt(code){var n=num(inputs[code].value)||0;return neg[code]?-Math.abs(n):n}
+  function changes(){return votes.map(function(v){return {code:v.code,amount:r2(amt(v.code))}}).filter(function(c){return c.amount})}
   function update(){
     var diff=sum(changes(),function(c){return c.amount}),low=false;
-    votes.forEach(function(v){var n=r2(v.alloc+(num(inputs[v.code].value)||0));cells[v.code].textContent=money(n).replace('RM','');var bad=n<v.spent-.005;cells[v.code].style.color=bad?'#b91c1c':'';low=low||bad});
+    votes.forEach(function(v){var n=r2(v.alloc+amt(v.code));cells[v.code].textContent=money(n).replace('RM','');var bad=n<v.spent-.005;cells[v.code].style.color=bad?'#b91c1c':'';low=low||bad});
     status.textContent=low?t('belowSpent'):Math.abs(diff)>.005?t('mustZero')+' '+money(diff):changes().length?t('balanced'):'';
   }
   var table=el('table',null,el('tr',null,el('th',null,t('vote')),el('th',null,t('balance')),el('th',null,t('change')),el('th',null,t('newAlloc'))),
     votes.map(function(v){
       inputs[v.code]=el('input',{type:'number',step:'any',inputmode:'decimal','aria-label':t('change')+' '+v.code,oninput:update,placeholder:'0'});
       cells[v.code]=el('td',{'class':'num'},money(v.alloc).replace('RM',''));
-      return el('tr',null,el('td',{'class':'b'},v.code),el('td',{'class':'num'},money(v.bal).replace('RM','')),el('td',null,inputs[v.code]),cells[v.code]);
+      var sg=el('button',{type:'button','class':'sg','aria-label':t('sign')+' '+v.code,onclick:function(){beep();neg[v.code]=!neg[v.code];sg.textContent=neg[v.code]?'−':'+';sg.classList.toggle('neg',neg[v.code]);update()}},'+');
+      return el('tr',null,el('td',{'class':'b'},v.code),el('td',{'class':'num'},money(v.bal).replace('RM','')),el('td',null,el('div',{'class':'row',style:'gap:4px;flex-wrap:nowrap'},sg,inputs[v.code])),cells[v.code]);
     }));
   var name=el('input',{type:'text','aria-label':t('label'),value:''}),date=el('input',{type:'date','aria-label':t('date'),value:today()});
   function submit(st){
@@ -847,7 +877,7 @@ function scrVirement(){
   of('Virements',g.id).forEach(function(m){if(!batches[m.batch]){batches[m.batch]=[];order.push(m.batch)}batches[m.batch].push(m)});
   order.sort(function(a,b){return batches[a][0].date<batches[b][0].date?1:-1});
   return [header(t('virement'),g.code),grantPicker(),
-    admin()?el('div',{'class':'card'},el('div',{'class':'b'},t('planner')),table,status,el('label',null,t('label')),name,el('label',null,t('date')),date,
+    admin()?el('div',{'class':'card'},el('div',{'class':'b'},t('planner')),el('div',{'class':'sm',style:'margin:4px 0 8px'},t('signHint')),table,status,el('label',null,t('label')),name,el('label',null,t('date')),date,
       el('div',{'class':'btns'},btn(t('savePlan'),function(){submit('planned')},'soft'),btn(t('saveApproved'),function(){submit('approved')}))):null,
     el('h2',null,t('past')),
     order.length?order.map(function(k){
