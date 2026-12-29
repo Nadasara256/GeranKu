@@ -406,7 +406,17 @@ function ledgerExcel(g){
   var votes=voteRows(g.id),entries=of('Entries',g.id).sort(function(a,b){return a.code<b.code?-1:a.code>b.code?1:0});
   var B=function(x){return {b:x}};
   var rows=[[B(g.title)],[g.code,g.pi,g.start+' to '+g.end],[],['Vote','Name','Year 1','Year 2','Virement','Allocation','Spent','Balance'].map(B)];
-  var first=5,es=first+votes.length+4,ee=es+Math.max(entries.length,1)-1;
+  var mid=[],bud=budgetAll(g.id),vir=virRows(g.id); // the sections between the vote table and the expenses
+  if(bud.length){
+    mid.push([],[B('Budget details')],['Vote','Item','Original','Details','Amount'].map(B));
+    bud.forEach(function(b){mid.push([b.code,b.item,b.original||'',String(b.details||'').replace(/:\n+/g,': ').replace(/\n+/g,'; '),b.amount])});
+  }
+  if(vir.length){
+    mid.push([],[B(t('virDet'))],['date','virement','vote','virStat','amount'].map(function(k){return B(t(k))}));
+    vir.forEach(function(m){mid.push([m.date,m.label,m.code,t(m.status==='approved'?'approved':'planned'),m.amount])});
+    if(vir.some(function(m){return m.status!=='approved'}))mid.push([t('virNote')]);
+  }
+  var first=5,es=first+votes.length+4+mid.length,ee=es+Math.max(entries.length,1)-1;
   votes.forEach(function(v,i){
     var r=first+i;
     rows.push([v.code,v.name,v.y1,v.y2,v.vir,{f:'C'+r+'+D'+r+'+E'+r,v:v.alloc},{f:'SUMPRODUCT(($A$'+es+':$A$'+ee+'=A'+r+')*$E$'+es+':$E$'+ee+')',v:v.spent},{f:'F'+r+'-G'+r,v:v.bal}]);
@@ -417,19 +427,10 @@ function ledgerExcel(g){
     var val=sum(votes,function(v){return [v.y1,v.y2,v.vir,v.alloc,v.spent,v.bal][i]});
     return B({f:'SUM('+c+first+':'+c+last+')',v:val});
   });
-  rows.push([B('Total'),''].concat(tot),[],[B('Expenses')],['Vote','Date','Grant year','Details','Amount'].map(B));
+  rows.push([B('Total'),''].concat(tot));
+  mid.forEach(function(r){rows.push(r)});
+  rows.push([],[B('Expenses')],['Vote','Date','Grant year','Details','Amount'].map(B));
   entries.forEach(function(e){rows.push([e.code,e.date,e.year,e.description,e.amount])});
-  var bud=budgetAll(g.id);
-  if(bud.length){
-    rows.push([],[B('Budget details')],['Vote','Item','Original','Details','Amount'].map(B));
-    bud.forEach(function(b){rows.push([b.code,b.item,b.original||'',String(b.details||'').replace(/\n+/g,'; '),b.amount])});
-  }
-  var vir=virRows(g.id);
-  if(vir.length){
-    rows.push([],[B(t('virDet'))],['date','virement','vote','virStat','amount'].map(function(k){return B(t(k))}));
-    vir.forEach(function(m){rows.push([m.date,m.label,m.code,t(m.status==='approved'?'approved':'planned'),m.amount])});
-    if(vir.some(function(m){return m.status!=='approved'}))rows.push([t('virNote')]);
-  }
   saveBlob(xlsx('Ledger',rows,[10,34,16,52,16,16,16,16]),'Ledger '+g.code.replace(/[^A-Za-z0-9]+/g,' ').trim()+'.xlsx');
 }
 
@@ -516,6 +517,15 @@ function ledgerPdf(g){
   d.row(v,[t('vote'),t('name'),t('allocated'),t('spent'),t('balance')],9,true);d.line();
   votes.forEach(function(x){d.row(v,[x.code,x.name,money(x.alloc),money(x.spent),money(x.bal)],9)});
   d.line();d.row(v,['',t('total'),money(tt.alloc),money(tt.spent),money(tt.bal)],9,true);
+  var bud=budgetAll(g.id);
+  if(bud.length){
+    d.gap(14);d.room(70);d.text(t('budgetDet'),12,true);
+    var bc=[{x:40,w:52},{x:100,w:285},{x:392,w:78,right:1},{x:477,w:78,right:1}];
+    var bh=function(){d.row(bc,[t('vote'),t('itemName'),t('origL'),t('amount')],9,true);d.line()};
+    bh();d.repeat(bh);
+    bud.forEach(function(b){d.row(bc,[b.code,b.item+(b.details?' - '+String(b.details).replace(/:\n+/g,': ').replace(/\n+/g,'; '):''),b.original?money(b.original):'-',money(b.amount)],9)});
+    d.repeat(null);
+  }
   var vir=virRows(g.id);
   if(vir.length){
     var vc=[{x:40,w:62},{x:106,w:228},{x:340,w:48},{x:392,w:80},{x:477,w:78,right:1}];
@@ -538,14 +548,6 @@ function ledgerPdf(g){
   head();d.repeat(head);
   entries.forEach(function(x){d.row(e,cut([x.date?fd(x.date):'-',x.code,x.description,money(x.amount)]),9)});
   if(!entries.length)d.text(t('noEntries'),9);
-  var bud=budgetAll(g.id);
-  if(bud.length){
-    d.repeat(null);d.gap(14);d.room(70);d.text(t('budgetDet'),12,true);
-    var bc=[{x:40,w:52},{x:100,w:285},{x:392,w:78,right:1},{x:477,w:78,right:1}];
-    var bh=function(){d.row(bc,[t('vote'),t('itemName'),t('origL'),t('amount')],9,true);d.line()};
-    bh();d.repeat(bh);
-    bud.forEach(function(b){d.row(bc,[b.code,b.item+(b.details?' - '+String(b.details).replace(/\n+/g,'; '):''),b.original?money(b.original):'-',money(b.amount)],9)});
-  }
   return d.blob();
 }
 function shareReport(g){
