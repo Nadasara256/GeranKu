@@ -50,7 +50,7 @@ h2{margin:18px 0 8px;font-size:15px;font-weight:800}
 .btn:disabled{opacity:.55}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .btns>.btn{flex:1;min-width:90px}
-.btns>.btn.mini{flex:0 0 auto}
+.btns>.btn.mini{flex:0 0 auto;min-width:72px}
 .stack{display:flex;flex-direction:column;gap:8px}
 .bar{height:6px;border-radius:4px;background:#e2e8f0;overflow:hidden;margin:6px 0}
 .bar i{display:block;height:100%;background:#1d4ed8}
@@ -79,6 +79,14 @@ td input{min-height:40px;padding:4px 6px;text-align:right;width:92px}
 button.sg{flex:none;width:40px;min-height:40px;border:1px solid #cbd5e1;border-radius:8px;background:#eef2ff;color:#1e3a8a;font-size:22px;font-weight:700;padding:0;cursor:pointer}
 button.sg.neg{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
 .busy{position:fixed;inset:0;z-index:30;background:rgba(244,246,251,.6);display:flex;align-items:center;justify-content:center;font-weight:800}
+.vt{border-top:1px solid #e2e8f0;padding:10px 0}
+.pc{font-size:12px;font-weight:600;color:#475569;text-align:right}.pc.over{color:#b91c1c}
+.it{display:flex;gap:6px;align-items:flex-end;margin-top:6px}
+.why{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.it textarea.nm{display:block;min-height:40px;padding:8px;font-size:12px;resize:none;overflow:hidden}
+.it input.am{flex:none;width:94px;min-height:40px;padding:4px 8px;font-size:12px;text-align:right}
+.it .x{flex:none;width:30px;height:40px;border:0;background:none;color:#64748b;font-size:20px;padding:0}
+.addit{border:0;background:none;color:#1d4ed8;font-size:13px;font-weight:600;min-height:36px;padding:4px 0 0}
 </style>
 </head>
 <body>
@@ -108,7 +116,8 @@ var W = {
   newOne:['+ New…','+ Baharu…'],newName:['New name','Nama baharu'],name:['Name','Nama'],contact:['Contact person','Pegawai dihubungi'],phone:['Phone','Telefon'],email:['Email','E-mel'],note:['Note','Catatan'],cas:['CAS number','Nombor CAS'],density:['Density (g/mL)','Ketumpatan (g/mL)'],
   addSup:['+ Add supplier','+ Tambah pembekal'],addChem:['+ Add chemical','+ Tambah bahan kimia'],addOrder:['+ Add order','+ Tambah pesanan'],po:['PO number','Nombor PO'],items:['Items','Barang'],hasPO:['PO received','PO diterima'],hasDO:['Delivery order (DO) received','Nota hantaran (DO) diterima'],hasInv:['Invoice received','Invois diterima'],cancelled:['Order cancelled','Pesanan dibatalkan'],waiting:['Waiting delivery','Menunggu hantaran'],delivered:['Delivered','Telah dihantar'],toLedger:['Record in ledger','Rekod dalam lejar'],inLedger:['In ledger','Dalam lejar'],attach:['Attach file','Lampir fail'],isCancelled:['Cancelled','Dibatalkan'],
   budgetDet:['Budget details','Butiran peruntukan'],addBud:['+ Add item','+ Tambah butiran'],itemName:['Item','Perkara'],amtNow:['Amount (RM)','Amaun (RM)'],origAmt:['Original amount (RM), optional','Amaun asal (RM), pilihan'],origL:['Original','Asal'],itemsTot:['Items total','Jumlah butiran'],matches:['matches the vote allocation ✓','sama dengan peruntukan vot ✓'],notListed:['not listed yet','belum disenaraikan'],overAlloc:['more than the vote allocation','melebihi peruntukan vot'],editAmt:['Edit vote amount','Ubah amaun vot'],noItems:['No budget details yet','Belum ada butiran peruntukan'],needScript:['Update Code.gs in Apps Script first.','Kemas kini Code.gs dalam Apps Script dahulu.'],virShort:['Virement','Pindah vot'],
- planner:['Plan a virement','Rancang pindah vot'],change:['Change (+/−)','Ubah (+/−)'],newPct:['New / %','Baharu / %'],pctHint:['% = difference from the original vote amount.','% = perbezaan daripada peruntukan asal vot.'],pctNew:['No original','Tiada asal'],fromOrig:['% from original','% drpd asal'],virDet:['Virement details','Butiran pindah vot'],virStat:['Status','Status'],virNote:['Planned virements are not yet counted in the allocation or balance.','Pindah vot yang dirancang belum dikira dalam peruntukan atau baki.'],sign:['Plus or minus','Tambah atau tolak'],signHint:['Tap + to switch it to − (money taken out of that vote).','Tekan + untuk tukar kepada − (wang dikeluarkan daripada vot itu).'],newAlloc:['New','Baharu'],label:['Name of this virement','Nama pindah vot'],savePlan:['Save as plan','Simpan sebagai rancangan'],saveApproved:['Record as approved','Rekod sebagai diluluskan'],planned:['Plan','Rancangan'],approved:['Approved','Diluluskan'],markApproved:['Mark approved','Tanda diluluskan'],mustZero:['Money in and money out must be equal. Difference:','Wang masuk dan keluar mesti sama. Beza:'],balanced:['Balanced ✓','Seimbang ✓'],belowSpent:['A vote would fall below what is already spent.','Ada vot akan jadi kurang daripada yang telah dibelanjakan.'],past:['Virement records','Rekod pindah vot'],
+  reasonOpt:['Reason for the change (optional)','Sebab perubahan (pilihan)'],reasonL:['Reason for the change','Sebab perubahan'],updateReason:['To add a reason, update Code.gs in Apps Script.','Untuk tambah sebab, kemas kini Code.gs dalam Apps Script.'],
+ planner:['Plan a virement','Rancang pindah vot'],change:['Change (+/−)','Ubah (+/−)'],newPct:['New / %','Baharu / %'],pctHint:['% = amount moved out of the vote, compared with its original amount.','% = jumlah dipindah keluar dari vot, berbanding peruntukan asalnya.'],itemHint:["Type each item's new amount. Vote totals and % work out by themselves.", "Taip jumlah baharu setiap item. Jumlah vot dan % dikira sendiri."],addItem:["+ Add item", "+ Tambah item"],newTag:["new", "baharu"],orig:["Original", "Asal"],maxTxt:["max", "maks"],outTxt:["out", "keluar"],noLimitTxt:["no limit set", "tiada had"],overLimit:["Over the limit. Keep this vote at", "Melebihi had. Kekalkan vot ini pada"],orMore:["or more.", "atau lebih."],noOut:["Nothing can be moved out of this vote.", "Tiada peruntukan boleh dipindah keluar dari vot ini."],moved:["moved", "dipindah"],notItemised:["not itemised", "belum diperincikan"],limitsBtn:["Limits for this grant", "Had untuk geran ini"],limitsHint:["The most that can be moved out of each vote, as a % of its original amount. Leave blank for no limit.", "Had maksimum yang boleh dipindah keluar dari setiap vot, sebagai % daripada peruntukan asal. Biarkan kosong jika tiada had."],fillForm:["Fill in from the PPRN form", "Isi mengikut borang PPRN"],totalVote:["Total vote", "Jumlah vot"],totalOverall:["Total overall", "Jumlah keseluruhan"],newAllocF:["New allocation", "Peruntukan baru"],updateScript:["Please update Code.gs in Apps Script first (Deploy, New version), then refresh.", "Sila kemas kini Code.gs dalam Apps Script dahulu (Deploy, New version), kemudian muat semula."],e_stale:["The budget changed after this was saved. Tap Edit, check the figures and save again.", "Bajet telah berubah selepas ini disimpan. Tekan Ubah, semak angka dan simpan semula."],e_later_change:["These items were changed again later, so this record cannot be edited.", "Item ini telah diubah semula kemudian, jadi rekod ini tidak boleh diubah."],e_item_name:["Give every item a name", "Namakan setiap item"],e_item_dup:["Two items in one vote have the same name", "Dua item dalam satu vot mempunyai nama sama"],e_item_neg:["An item amount cannot be below zero", "Jumlah item tidak boleh kurang daripada sifar"],itemsOver:['Budget details for this vote add up to more than the vote. Check the item amounts.','Butiran bajet vot ini melebihi jumlah vot. Semak jumlah item.'],e_no_change:["Nothing has been changed", "Tiada perubahan dibuat"],editVir:['Edit virement','Ubah pindah vot'],saveChanges:['Save changes','Simpan perubahan'],e_bad_request:['Please update Code.gs in Apps Script first (Deploy, New version)','Sila kemas kini Code.gs dalam Apps Script dahulu (Deploy, New version)'],fromOrig:['% from original','% drpd asal'],virDet:['Virement details','Butiran pindah vot'],virStat:['Status','Status'],virNote:['Planned virements are not yet counted in the allocation or balance.','Pindah vot yang dirancang belum dikira dalam peruntukan atau baki.'],sign:['Plus or minus','Tambah atau tolak'],signHint:['Tap + to switch it to − (money taken out of that vote).','Tekan + untuk tukar kepada − (wang dikeluarkan daripada vot itu).'],newAlloc:['New','Baharu'],label:['Name of this virement','Nama pindah vot'],savePlan:['Save as plan','Simpan sebagai rancangan'],saveApproved:['Record as approved','Rekod sebagai diluluskan'],planned:['Plan','Rancangan'],approved:['Approved','Diluluskan'],markApproved:['Mark approved','Tanda diluluskan'],mustZero:['Money in and money out must be equal. Difference:','Wang masuk dan keluar mesti sama. Beza:'],balanced:['Balanced ✓','Seimbang ✓'],belowSpent:['A vote would fall below what is already spent.','Ada vot akan jadi kurang daripada yang telah dibelanjakan.'],past:['Virement records','Rekod pindah vot'],
   upload:['+ Upload document','+ Muat naik dokumen'],addLink:['+ Add Drive link','+ Tambah pautan Drive'],file:['File (up to 30 MB)','Fail (had 30 MB)'],category:['Group','Kumpulan'],link:['Link (https://…)','Pautan (https://…)'],download:['Download','Muat turun'],open:['Open','Buka'],noDocs:['No documents yet','Belum ada dokumen'],
   cLetters:['Letters and approval','Surat dan kelulusan'],cProposal:['Proposal','Kertas cadangan'],cOrders:['Orders','Pesanan'],cReports:['Reports and ledger','Laporan dan lejar'],cFinal:['Final report','Laporan akhir'],cOther:['Other','Lain-lain'],
   addItem:['+ Add item','+ Tambah perkara'],item:['Item','Perkara'],done:['done','selesai'],
@@ -392,16 +401,40 @@ function xlsx(sheetName,rows,widths){
     ['_rels/.rels',D+'<Relationships xmlns="'+P+'"><Relationship Id="rId1" Type="'+R+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
     ['xl/workbook.xml',D+'<workbook xmlns="'+M+'" xmlns:r="'+R+'"><sheets><sheet name="'+xml(sheetName)+'" sheetId="1" r:id="rId1"/></sheets><calcPr fullCalcOnLoad="1"/></workbook>'],
     ['xl/_rels/workbook.xml.rels',D+'<Relationships xmlns="'+P+'"><Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+R+'/styles" Target="styles.xml"/></Relationships>'],
-    ['xl/styles.xml',D+'<styleSheet xmlns="'+M+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="+0.00%;-0.00%;0.00%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="4" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>'],
+    ['xl/styles.xml',D+'<styleSheet xmlns="'+M+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.00%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="4" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>'],
     ['xl/worksheets/sheet1.xml',D+'<worksheet xmlns="'+M+'"><cols>'+cols+'</cols><sheetData>'+data+'</sheetData></worksheet>']
   ]);
 }
 /* every virement line of a grant, oldest first; lines of one virement stay together */
 function virRows(gid){
   return of('Virements',gid).slice().sort(function(a,b){
-    var x=(a.date||'')+a.batch,y=(b.date||'')+b.batch;
+    var x=virKey(a),y=virKey(b);
     return x<y?-1:x>y?1:a.code<b.code?-1:a.code>b.code?1:0;
   });
+}
+/* virements with item rows are laid out like section F of the form; older ones stay as one line per vote */
+function virSplit(gid,vir){
+  var plain=[],forms=[],whys=[],seen={};
+  vir.forEach(function(m){
+    var items=itemsOf(gid,m.batch);
+    if(!items.length){plain.push(m);if(m.reason&&!seen[m.batch]){seen[m.batch]=1;whys.push({label:m.label,text:m.reason})}}
+    else if(!seen[m.batch]){seen[m.batch]=1;forms.push({label:m.label,date:m.date,status:m.status,reason:m.reason||'',items:items})}
+  });
+  return {plain:plain,forms:forms,whys:whys};
+}
+/* a long reason over several rows, so it stays on the page */
+function reasonRows(title,text){
+  var rows=[[{b:title}]];
+  String(text).split('\n').forEach(function(para){
+    var line='';
+    para.split(' ').forEach(function(w){if(line&&(line+' '+w).length>90){rows.push([line]);line=w}else line=line?line+' '+w:w});
+    if(line)rows.push([line]);
+  });
+  return rows;
+}
+function formVote(f,v){
+  var items=f.items.filter(function(i){return i.code===v.code&&i.amount});
+  return {items:items,total:sum(items,function(i){return i.amount})};
 }
 function ledgerExcel(g){
   var votes=voteRows(g.id),entries=of('Entries',g.id).sort(function(a,b){return a.code<b.code?-1:a.code>b.code?1:0});
@@ -413,8 +446,27 @@ function ledgerExcel(g){
     bud.forEach(function(b){mid.push([b.code,b.item,b.original||'',String(b.details||'').replace(/:\n+/g,': ').replace(/\n+/g,'; '),b.amount])});
   }
   if(vir.length){
-    mid.push([],[B(t('virDet'))],['date','virement','vote','virStat','amount','fromOrig'].map(function(k){return B(t(k))}));
-    vir.forEach(function(m){var p=virPct(g.id,votes,m);mid.push([m.date,m.label,m.code,t(m.status==='approved'?'approved':'planned'),m.amount,p.num===null?p.text:{pct:p.num}])});
+    var split=virSplit(g.id,vir);
+    mid.push([],[B(t('virDet'))]);
+    if(split.plain.length){
+      mid.push(['date','virement','vote','virStat','amount','fromOrig'].map(function(k){return B(t(k))}));
+      split.plain.forEach(function(m){var p=virPct(g.id,votes,m);mid.push([m.date,m.label,m.code,t(m.status==='approved'?'approved':'planned'),m.amount,p.num===null?p.text:{pct:p.num}])});
+      split.whys.forEach(function(w){mid=mid.concat(reasonRows(t('reasonL')+' ('+w.label+')',w.text))});
+    }
+    split.forms.forEach(function(f){
+      mid.push([],[B(t('virement')),B(f.label),f.date,t(f.status==='approved'?'approved':'planned')]);
+      mid.push([B(t('vote')),B(t('itemName')),B(t('orig')),'',B(t('newAllocF')),B(t('fromOrig'))]);
+      var all=0,was=0;
+      votes.forEach(function(v){
+        var o=r2(v.y1+v.y2),r=formVote(f,v);all=r2(all+r.total);was=r2(was+o);
+        mid.push([B(v.code),B(v.name)]);
+        r.items.forEach(function(i,n){mid.push([String(n+1),i.item,'','',i.amount])});
+        var p=pctOut(o,r.total);
+        mid.push(['',B(t('totalVote')+' '+v.code),o,'',B(r.total),p===null?'':{pct:Math.round(p*100)/10000}]);
+      });
+      mid.push(['',B(t('totalOverall')),B(was),'',B(all)]);
+      if(f.reason)mid=mid.concat(reasonRows(t('reasonL'),f.reason));
+    });
     mid.push([t('pctHint')]);
     if(vir.some(function(m){return m.status!=='approved'}))mid.push([t('virNote')]);
   }
@@ -532,12 +584,33 @@ function ledgerPdf(g){
   if(vir.length){
     var votes=voteRows(g.id),vc=[{x:40,w:60},{x:104,w:165},{x:273,w:40},{x:317,w:70},{x:390,w:85,right:1},{x:479,w:76,right:1}];
     var vh=function(){d.row(vc,[t('date'),t('virement'),t('vote'),t('virStat'),t('amount'),t('fromOrig')],9,true);d.line()};
-    d.gap(14);d.room(70);d.text(t('virDet'),12,true);vh();d.repeat(vh);
-    vir.forEach(function(m,i){
-      var first=!i||vir[i-1].batch!==m.batch;
-      d.row(vc,[first?fd(m.date):'',first?m.label:'',m.code,t(m.status==='approved'?'approved':'planned'),(m.amount>0?'+':'')+money(m.amount),virPct(g.id,votes,m).text],9);
+    var split=virSplit(g.id,vir),plain=split.plain;
+    var why=function(title,text){d.gap(4);d.room(40);d.text(title,9,true);String(text).split('\n').forEach(function(para){if(para.trim())d.text(para,9)})};
+    d.gap(14);d.room(90);d.text(t('virDet'),12,true);
+    if(plain.length){
+      vh();d.repeat(vh);
+      plain.forEach(function(m,i){
+        var first=!i||plain[i-1].batch!==m.batch;
+        d.row(vc,[first?fd(m.date):'',first?m.label:'',m.code,t(m.status==='approved'?'approved':'planned'),(m.amount>0?'+':'')+money(m.amount),virPct(g.id,votes,m).text],9);
+      });
+      d.repeat(null);
+      split.whys.forEach(function(w){why(t('reasonL')+' ('+w.label+')',w.text)});
+    }
+    var fc=[{x:40,w:42},{x:86,w:290},{x:382,w:88,right:1},{x:479,w:76,right:1}];
+    split.forms.forEach(function(f){
+      var fh=function(){d.row(fc,[t('vote'),t('itemName'),t('newAllocF'),t('fromOrig')],9,true);d.line()};
+      d.gap(8);d.room(90);d.text(f.label+' - '+fd(f.date)+' - '+t(f.status==='approved'?'approved':'planned'),10,true);fh();d.repeat(fh);
+      var all=0;
+      votes.forEach(function(v){
+        var r=formVote(f,v);all=r2(all+r.total);
+        d.room(46);d.row(fc,[v.code,v.name,'',''],9,true);
+        r.items.forEach(function(i,n){d.row(fc,['',(n+1)+'. '+i.item,money(i.amount),''],9)});
+        d.row(fc,['',t('totalVote')+' '+v.code,money(r.total),pctText(v.y1+v.y2,r.total)],9,true);d.line();
+      });
+      d.row(fc,['',t('totalOverall'),money(all),''],9,true);
+      d.repeat(null);
+      if(f.reason)why(t('reasonL'),f.reason);
     });
-    d.repeat(null);
     d.text(t('pctHint'),9);
     if(vir.some(function(m){return m.status!=='approved'}))d.text(t('virNote'),9);
   }
@@ -580,7 +653,7 @@ function header(title,sub,extra){
     el('button',{'class':'rb row','aria-label':'Change language',style:'gap:6px',onclick:function(){beep();S.lang=1-S.lang;put('lang',S.lang);render()}},globe(),S.lang?'BM':'EN'),
     S.auth&&S.data?el('button',{'class':'rb','aria-label':t('settings'),onclick:function(){beep();settings()}},'⚙'):null);
 }
-function go(page,gid){S.page=page;if(gid)S.gid=gid;S.vf='';closeSheet();render();window.scrollTo(0,0)}
+function go(page,gid){S.page=page;S.vedit=null;if(gid)S.gid=gid;S.vf='';closeSheet();render();window.scrollTo(0,0)}
 function grantPicker(){
   var list=grants();
   var s=el('select',{'aria-label':t('grants'),onchange:function(){S.gid=s.value;S.vf='';render()}},list.map(function(g){return el('option',{value:g.id},(g.scheme?g.scheme+' · ':'')+g.code+(isClosed(g)?' ('+t('closed')+')':''))}));
@@ -854,56 +927,204 @@ function orderForm(g,o){
 }
 
 /* ----- virement ----- */
-/* change from the original vote amount; a vote that started at zero has no percentage */
-function pctText(orig,now){
-  var d=r2(now-orig);
-  if(!orig)return d?t('pctNew'):'—';
-  return d?(d>0?'+':'−')+Math.abs(d/orig*100).toFixed(2)+'%':'0.00%';
-}
+/* as on the virement form: only money moved out counts; a vote that started at zero has no percentage */
+function pctOut(orig,now){return orig?Math.max(orig-now,0)/orig*100:null}
+function pctText(orig,now){var p=pctOut(orig,now);return p===null?'—':p.toFixed(2)+'%'}
 /* a saved virement line against the original vote: approved virements before it are counted, other plans are not */
 function virPct(gid,votes,x){
   var v=votes.filter(function(y){return y.code===x.code})[0],o=v?v.y1+v.y2:0;
-  var before=sum(of('Virements',gid).filter(function(y){return y.code===x.code&&y.status==='approved'&&y.batch!==x.batch&&(x.status!=='approved'||(y.date||'')+y.batch<(x.date||'')+x.batch)}),function(y){return y.amount});
-  var now=r2(o+before+x.amount);
-  return {num:o?r2((now-o)/o*10000)/10000:null,text:pctText(o,now)};
+  var before=sum(of('Virements',gid).filter(function(y){return y.code===x.code&&y.status==='approved'&&y.batch!==x.batch&&(x.status!=='approved'||virKey(y)<virKey(x))}),function(y){return y.amount});
+  var now=r2(o+before+x.amount),p=pctOut(o,now);
+  return {num:p===null?null:Math.round(p*100)/10000,text:pctText(o,now)};
+}
+/* date, then the order the virement was entered in */
+function virKey(m){
+  var all=S.data.Virements,i=0;
+  while(i<all.length&&all[i].batch!==m.batch)i++;
+  return (m.date||'')+' '+(100000+i);
+}
+function itemsOf(gid,batch){return of('VirItems',gid).filter(function(x){return x.batch===batch})}
+/* the items a vote has now; whatever is not itemised is kept on its own row so the vote total stays right */
+function baseItems(g,v){
+  var out=[],seen={};
+  budgetAll(g.id).forEach(function(b){
+    if(b.code!==v.code||!b.amount)return;
+    var k=b.item.trim().toLowerCase();
+    if(seen[k])seen[k].amount=r2(seen[k].amount+b.amount);
+    else out.push(seen[k]={item:b.item,amount:b.amount});
+  });
+  var rest=r2(v.alloc-sum(out,function(x){return x.amount}));
+  if(rest>.005)out.push({item:out.length?v.name+' ('+t('notItemised')+')':v.name,amount:rest});
+  return out;
+}
+/* rows shown in the planner for one vote, starting from a saved virement when one is being edited */
+function planRows(g,v,ed,moved){
+  var saved=ed?itemsOf(g.id,ed[0].batch):[],mine=saved.filter(function(x){return x.code===v.code});
+  var base=ed&&ed[0].status==='approved'&&mine.length?mine.filter(function(x){return x.before}).map(function(x){return {item:x.item,amount:x.before}}):baseItems(g,v);
+  var rows=base.map(function(x){return {base:x.item,name:x.item,before:x.amount,value:String(x.amount)}});
+  function add(name,value){rows.push({base:null,name:name,before:0,value:String(value)})}
+  mine.forEach(function(x){
+    if(Math.abs(x.amount-x.before)<.005)return;
+    var hit=rows.filter(function(r){return r.name.trim().toLowerCase()===x.item.trim().toLowerCase()})[0];
+    if(hit){hit.value=String(x.amount);hit.gone=!x.amount}
+    else if(x.amount)add(x.item,x.amount);
+  });
+  /* a virement saved before item rows existed: put its change on the largest items */
+  if(ed&&!saved.length&&moved){
+    if(moved>0&&!rows.length)add(v.name,moved);
+    else{
+      var left=moved;
+      rows.slice().sort(function(a,b){return b.before-a.before}).forEach(function(r){
+        if(!left)return;
+        var n=r2(Math.max(num(r.value)+left,0));left=r2(left-(n-num(r.value)));r.value=String(n);
+      });
+    }
+  }
+  return rows;
+}
+function limitSheet(g,votes){
+  var body=sheet(t('limitsBtn')),inputs={};
+  body.appendChild(el('div',{'class':'sm',style:'margin:6px 0'},t('limitsHint')));
+  votes.forEach(function(v){
+    var raw=byId('Votes',v.id).maxOut||'';
+    inputs[v.code]=el('input',{type:'number',step:'any',min:'0',max:'100',inputmode:'decimal',placeholder:t('noLimitTxt'),'aria-label':t('maxTxt')+' % '+v.code,value:raw});
+    body.appendChild(el('label',null,v.code+' '+v.name+' (%)'));body.appendChild(inputs[v.code]);
+  });
+  var list=el('div',{'class':'btns'});
+  if(/pprn/i.test(g.scheme))list.appendChild(btn(t('fillForm'),function(){
+    var form={'11000':'0','21000':'50','24000':'50','27000':'50','28000':'50','29000':'50','35000':'40'};
+    votes.forEach(function(v){if(v.code in form)inputs[v.code].value=form[v.code]});
+  },'soft'));
+  list.appendChild(btn(t('save'),function(){
+    var out={};votes.forEach(function(v){out[v.code]=inputs[v.code].value.trim()});
+    act({a:'limits',grantId:g.id,limits:out}).then(function(ok){if(ok)closeSheet()});
+  }));
+  body.appendChild(list);
 }
 function scrVirement(){
   var g=curGrant();if(!g)return [header(t('virement'),''),el('div',{'class':'card'},t('noActive'))];
-  var votes=voteRows(g.id),inputs={},neg={},cells={},status=el('div',{'class':'sm b',style:'margin:8px 0'},'');
-  /* phone number keyboards have no minus key, so the sign comes from the button beside each box */
-  function amt(code){var n=num(inputs[code].value)||0;return neg[code]?-Math.abs(n):n}
-  function changes(){return votes.map(function(v){return {code:v.code,amount:r2(amt(v.code))}}).filter(function(c){return c.amount})}
-  function update(){
-    var diff=sum(changes(),function(c){return c.amount}),low=false;
-    votes.forEach(function(v){var n=r2(v.alloc+amt(v.code));cells[v.code].firstChild.textContent=money(n).replace('RM','');cells[v.code].lastChild.textContent=pctText(v.y1+v.y2,n);var bad=n<v.spent-.005;cells[v.code].style.color=bad?'#b91c1c':'';low=low||bad});
-    status.textContent=low?t('belowSpent'):Math.abs(diff)>.005?t('mustZero')+' '+money(diff):changes().length?t('balanced'):'';
-  }
-  var table=el('table',null,el('tr',null,el('th',null,t('vote')),el('th',null,t('balance')),el('th',null,t('change')),el('th',null,t('newPct'))),
-    votes.map(function(v){
-      inputs[v.code]=el('input',{type:'number',step:'any',inputmode:'decimal','aria-label':t('change')+' '+v.code,oninput:update,placeholder:'0'});
-      cells[v.code]=el('td',{'class':'num'},el('div',null,money(v.alloc).replace('RM','')),el('div',{'class':'sm num',style:'font-weight:600'},pctText(v.y1+v.y2,v.alloc)));
-      var sg=el('button',{type:'button','class':'sg','aria-label':t('sign')+' '+v.code,onclick:function(){beep();neg[v.code]=!neg[v.code];sg.textContent=neg[v.code]?'−':'+';sg.classList.toggle('neg',neg[v.code]);update()}},'+');
-      return el('tr',null,el('td',{'class':'b'},v.code),el('td',{'class':'num'},money(v.bal).replace('RM','')),el('td',null,el('div',{'class':'row',style:'gap:4px;flex-wrap:nowrap'},sg,inputs[v.code])),cells[v.code]);
-    }));
-  var name=el('input',{type:'text','aria-label':t('label'),value:''}),date=el('input',{type:'date','aria-label':t('date'),value:today()});
-  function submit(st){
-    var c=changes();
-    if(!c.length||Math.abs(sum(c,function(x){return x.amount}))>.005){toast(t('e_not_balanced'));return}
-    act({a:'virement',grantId:g.id,label:name.value.trim(),date:date.value,status:st,changes:c});
-  }
+  var votes=voteRows(g.id),status=el('div',{'class':'sm b',style:'margin:8px 0'},''),views={};
   var batches={},order=[];
   of('Virements',g.id).forEach(function(m){if(!batches[m.batch]){batches[m.batch]=[];order.push(m.batch)}batches[m.batch].push(m)});
   order.sort(function(a,b){return batches[a][0].date<batches[b][0].date?1:-1});
-  return [header(t('virement'),g.code),grantPicker(),
-    admin()?el('div',{'class':'card'},el('div',{'class':'b'},t('planner')),el('div',{'class':'sm',style:'margin:4px 0 8px'},t('signHint')),table,el('div',{'class':'sm',style:'margin-top:6px'},t('pctHint')),status,el('label',null,t('label')),name,el('label',null,t('date')),date,
-      el('div',{'class':'btns'},btn(t('savePlan'),function(){submit('planned')},'soft'),btn(t('saveApproved'),function(){submit('approved')}))):null,
+  /* ed is the saved virement being changed, if any */
+  var ed=admin()&&S.vedit&&batches[S.vedit]||null,ready=!!S.data.VirItems;
+  function moved(code){return ed?sum(ed.filter(function(x){return x.code===code}),function(x){return x.amount}):0}
+  /* an approved one is already inside the allocation, so take it out before adding the new figures */
+  if(ed&&ed[0].status==='approved')votes.forEach(function(v){v.alloc=r2(v.alloc-moved(v.code))});
+  var start={},allocs=[];
+  votes.forEach(function(v){start[v.code]=planRows(g,v,ed,moved(v.code));allocs.push(v.code+':'+v.alloc)});
+  /* what has been typed survives a redraw, unless the figures underneath changed */
+  var key=JSON.stringify([g.id,ed?ed[0].batch:'',allocs,budgetAll(g.id).map(function(x){return [x.code,x.item,x.amount]}),ed?[ed.map(function(x){return [x.code,x.amount]}),itemsOf(g.id,ed[0].batch),ed[0].reason||'']:'']);
+  if(!S.vdraft||S.vdraft.key!==key)S.vdraft={key:key,rows:start,name:ed?ed[0].label:'',date:ed?ed[0].date:today(),reason:ed&&ed[0].reason||''};
+  var draft=S.vdraft;
+  function limit(v){var x=byId('Votes',v.id).maxOut;return x===''||x===undefined||x===null?null:Number(x)}
+  function total(code){return sum(draft.rows[code],function(r){return r.gone?0:num(r.value)||0})}
+  function change(v){return r2(total(v.code)-v.alloc)}
+  function update(){
+    var net=sum(votes,change),out=sum(votes,function(v){return Math.max(-change(v),0)}),low=false,over=false;
+    votes.forEach(function(v){
+      var w=views[v.code],n=total(v.code),o=v.y1+v.y2,p=pctOut(o,n),max=limit(v);
+      var bad=n<v.spent-.005,big=max!==null&&p!==null&&p>max+.005;
+      w.total.textContent=money(n);
+      w.pct.textContent=(p===null?'—':p.toFixed(2)+'% '+t('outTxt'))+(max===null?'':' · '+t('maxTxt')+' '+max+'%');
+      w.pct.className='pc'+(big?' over':'');
+      var extra=!ed&&sum(budgetAll(g.id).filter(function(b){return b.code===v.code}),function(b){return b.amount})>v.alloc+.005&&n>v.alloc+.005;
+      w.warn.textContent=bad?t('belowSpent'):big?(max?t('overLimit')+' '+money(r2(o*(1-max/100)))+' '+t('orMore'):t('noOut')):extra?t('itemsOver'):'';
+      w.warn.style.display=bad||big||extra?'':'none';
+      low=low||bad;over=over||big;
+    });
+    w_sum.textContent=money(sum(votes,function(v){return total(v.code)}));
+    status.textContent=low?t('belowSpent'):Math.abs(net)>.005?t('mustZero')+' '+money(net):out?t('balanced')+' · '+money(out)+' '+t('moved'):'';
+  }
+  var w_sum=el('b',{'class':'num'});
+  function drawRows(v){
+    var w=views[v.code];w.list.textContent='';
+    draft.rows[v.code].forEach(function(r,i){
+      if(r.gone)return;
+      var nm=el('textarea',{rows:'1','class':'nm','aria-label':t('itemName')+' '+v.code+' '+(i+1),value:r.name,oninput:function(){r.name=nm.value.replace(/\n/g,' ');fit()}});
+      function fit(){nm.style.height='auto';nm.style.height=(nm.scrollHeight+2)+'px'}
+      setTimeout(fit,0);
+      var am=el('input',{type:'number',step:'any',min:'0',inputmode:'decimal','class':'am','aria-label':t('amount')+' '+v.code+' '+(i+1),value:r.value,placeholder:'0',oninput:function(){r.value=am.value;update()}});
+      var x=el('button',{type:'button','class':'x','aria-label':t('del')+' '+v.code+' '+(i+1),onclick:function(){
+        beep();if(r.base===null)draft.rows[v.code].splice(i,1);else r.gone=true;drawRows(v);update()}},'×');
+      w.list.appendChild(el('div',{'class':'it'},el('div',{'class':'grow'},r.base===null?el('span',{'class':'chip g'},t('newTag')):null,nm),am,x));
+    });
+  }
+  var blocks=votes.map(function(v){
+    var w=views[v.code]={total:el('b',{'class':'num'}),pct:el('span',{'class':'pc'}),list:el('div'),warn:el('div',{'class':'note r',style:'margin:8px 0 0'})};
+    drawRows(v);
+    return el('div',{'class':'vt','data-code':v.code},
+      el('div',{'class':'row sp'},el('div',{'class':'grow'},el('b',null,v.code),' '+v.name),el('div',{'class':'sm num'},t('orig')+' '+money(v.y1+v.y2))),
+      el('div',{'class':'row sp'},w.total,w.pct),
+      w.list,
+      el('button',{type:'button','class':'addit',onclick:function(){
+        beep();draft.rows[v.code].push({base:null,name:'',before:0,value:''});drawRows(v);update();
+        var a=w.list.querySelectorAll('textarea');a[a.length-1].focus()}},t('addItem')),
+      w.warn);
+  });
+  update();
+  var name=el('input',{type:'text','aria-label':t('label'),value:draft.name,oninput:function(){draft.name=name.value}}),
+      date=el('input',{type:'date','aria-label':t('date'),value:draft.date,oninput:function(){draft.date=date.value}}),
+      reason=el('textarea',{style:'min-height:104px','aria-label':t('reasonOpt'),maxlength:'1000',value:draft.reason,oninput:function(){draft.reason=reason.value}});
+  function submit(st){
+    var items=[],changes=[],problem='';
+    votes.forEach(function(v){
+      var map={},list=[],shown={};
+      function put(nm,before,amount){
+        var k=nm.toLowerCase();
+        if(!map[k]){map[k]={code:v.code,item:nm,before:0,amount:0};list.push(map[k])}
+        map[k].before=r2(map[k].before+before);map[k].amount=r2(map[k].amount+amount);
+      }
+      draft.rows[v.code].forEach(function(r){
+        var nm=r.name.trim(),a=r.gone?0:num(r.value)||0;
+        if(a<0)problem='e_item_neg';
+        if(!r.gone){
+          if(!nm&&a)problem='e_item_name';
+          if(nm&&shown[nm.toLowerCase()])problem='e_item_dup';
+          shown[nm.toLowerCase()]=1;
+        }
+        if(r.base===null){if(!r.gone&&nm&&a)put(nm,0,a)}
+        else if(!r.gone&&nm.toLowerCase()===r.base.trim().toLowerCase())put(r.base,r.before,a);
+        else{put(r.base,r.before,0);if(!r.gone&&nm)put(nm,0,a)}
+      });
+      list=list.filter(function(x){return x.before||x.amount});
+      items=items.concat(list);
+      var c=change(v),max=limit(v);
+      if(c||list.some(function(x){return Math.abs(x.amount-x.before)>.005}))changes.push({code:v.code,amount:c});
+      if(max===0&&c<0&&total(v.code)<v.y1+v.y2-.005)problem=problem||'noOut';
+    });
+    if(!problem&&!changes.length)problem='e_no_change';
+    if(!problem&&Math.abs(sum(changes,function(x){return x.amount}))>.005)problem='e_not_balanced';
+    if(problem){beep('bad');toast(t(problem));return}
+    var body={label:name.value.trim(),date:date.value,reason:reason.value.trim(),changes:changes,items:items};
+    if(ed){body.a='virementEdit';body.batch=ed[0].batch}else{body.a='virement';body.grantId=g.id;body.status=st}
+    act(body).then(function(ok){if(ok){S.vedit=null;S.vdraft=null;render()}});
+  }
+  var planner=null;
+  if(admin())planner=!ready?el('div',{'class':'note'},t('updateScript')):el('div',{'class':'card'},
+    ed?el('div',{'class':'row sp'},el('div',{'class':'b'},t('editVir')+': '+ed[0].label),chip(ed[0].status==='approved'?t('approved'):t('planned'),ed[0].status==='approved'?'g':'y')):el('div',{'class':'b'},t('planner')),
+    el('div',{'class':'sm',style:'margin:4px 0 8px'},t('itemHint')),
+    el('div',{'class':'btns',style:'margin-bottom:10px'},btn(t('limitsBtn'),function(){limitSheet(g,votes)},'soft mini')),
+    blocks,
+    el('div',{'class':'vt'},el('div',{'class':'row sp'},el('b',null,t('totalOverall')),w_sum),status,el('div',{'class':'sm'},t('pctHint'))),
+    el('label',null,t('label')),name,el('label',null,t('date')),date,
+    S.data.hasReason?[el('label',null,t('reasonOpt')),reason]:el('div',{'class':'note'},t('updateReason')),
+    ed?el('div',{'class':'btns'},btn(t('cancel'),function(){S.vedit=null;S.vdraft=null;render()},'soft'),btn(t('saveChanges'),function(){submit()}))
+      :el('div',{'class':'btns'},btn(t('savePlan'),function(){submit('planned')},'soft'),btn(t('saveApproved'),function(){submit('approved')})));
+  return [header(t('virement'),g.code),grantPicker(),planner,
     el('h2',null,t('past')),
     order.length?order.map(function(k){
-      var m=batches[k],ok=m[0].status==='approved',armed=false;
-      var del=admin()?btn(t('del'),function(){if(!armed){armed=true;del.textContent=t('sure');return}act({a:'virementRemove',batch:k})},'del mini'):null;
+      var m=batches[k],ok=m[0].status==='approved',armed=false,its=itemsOf(g.id,k);
+      var del=admin()?btn(t('del'),function(){if(!armed){armed=true;del.textContent=t('sure');return}S.vdraft=null;act({a:'virementRemove',batch:k})},'del mini'):null;
       return el('div',{'class':'card'},el('div',{'class':'row sp'},el('div',null,el('div',{'class':'b'},m[0].label),el('div',{'class':'sm'},fd(m[0].date))),chip(ok?t('approved'):t('planned'),ok?'g':'y')),
-        m.map(function(x){return el('div',{'class':'row sp'},el('span',{style:'flex:1'},x.code),el('span',{'class':'num'},(x.amount>0?'+':'')+money(x.amount)),el('span',{'class':'num b',style:'width:78px;text-align:right'},virPct(g.id,votes,x).text))}),
-        admin()?el('div',{'class':'btns'},!ok?btn(t('markApproved'),function(){act({a:'virementStatus',batch:k})},'mini'):null,del):null);
+        m.slice().sort(function(a,b){return a.code<b.code?-1:1}).map(function(x){
+          return [el('div',{'class':'row sp'},el('span',{style:'flex:1'},x.code),el('span',{'class':'num'},(x.amount>0?'+':'')+money(x.amount)),el('span',{'class':'num b',style:'width:78px;text-align:right'},virPct(g.id,votes,x).text)),
+            its.filter(function(i){return i.code===x.code&&Math.abs(i.amount-i.before)>.005}).map(function(i){
+              return el('div',{'class':'row sp sm'},el('span',{'class':'grow'},i.item),el('span',{'class':'num'},money(i.before)+' → '+money(i.amount)))})];
+        }),
+        m[0].reason?el('div',{'class':'sm why'},el('b',null,t('reasonL')+': '),m[0].reason):null,
+        admin()?el('div',{'class':'btns'},!ok?btn(t('markApproved'),function(){act({a:'virementStatus',batch:k})},'mini'):null,btn(t('edit'),function(){S.vedit=k;S.vdraft=null;render();window.scrollTo(0,0)},'soft mini'),del):null);
     }):el('div',{'class':'card sm'},t('noEntries'))];
 }
 
